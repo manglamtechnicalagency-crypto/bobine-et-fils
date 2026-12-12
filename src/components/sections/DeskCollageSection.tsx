@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import type { ComponentType } from "react";
+import { useRef, type ComponentType } from "react";
 import { DESK_COLLAGE, EDITORIAL_IMAGES, PALETTE } from "@/config/brand";
 import type { DeskCollageSectionProps, TextUnfoldProps } from "@/types/components";
+import { useScrollChoreography } from "@/components/motion/useScrollChoreography";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { MaskingTapeStrip, TapedCard } from "@/components/ui/TapedCard";
 
@@ -16,8 +17,74 @@ export function DeskCollageSection({
   RevealWrapper = DefaultReveal,
   marqueeSlot,
 }: DeskCollageSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useScrollChoreography(sectionRef, (_ctx, gsap) => {
+    const scope = sectionRef.current;
+    if (!scope) return;
+
+    const scrubCfg = {
+      trigger: scope,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 0.6,
+    };
+
+    gsap.fromTo(
+      '[data-scroll="desk-unspool"]',
+      { scaleY: 0.78, transformOrigin: "top center" },
+      { scaleY: 1.18, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    gsap.fromTo(
+      '[data-scroll="desk-sticky"]',
+      { y: 16, rotation: -3 },
+      { y: -16, rotation: -0.5, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    gsap.fromTo(
+      '[data-scroll="desk-receipt"]',
+      { y: 24, rotation: 2.5 },
+      { y: -10, rotation: 0.5, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    gsap.fromTo(
+      '[data-scroll="desk-lemon"]',
+      { y: 22 },
+      { y: -14, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    gsap.fromTo(
+      '[data-scroll="desk-kraft"]',
+      { y: 14 },
+      { y: -12, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    gsap.fromTo(
+      '[data-scroll="desk-giftbox"]',
+      { y: 24 },
+      { y: -16, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    const headingEl = scope.querySelector('[data-scroll="desk-heading"]');
+    if (headingEl && headingEl.getBoundingClientRect().top > window.innerHeight * 0.88) {
+      gsap.from(headingEl, {
+        y: 18,
+        duration: 0.26,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: headingEl,
+          start: "top 88%",
+          once: true,
+        },
+      });
+    }
+  });
+
   return (
     <section
+      ref={sectionRef}
       id={DESK_COLLAGE.id}
       className="relative overflow-x-clip paper-grain pb-16 sm:pb-24"
       style={{ backgroundColor: PALETTE.bgPlum, color: PALETTE.inkCream }}
@@ -25,6 +92,7 @@ export function DeskCollageSection({
       {/* Top-center vertical translucent masking-tape continuation from the hero unspool */}
       <div
         aria-hidden="true"
+        data-scroll="desk-unspool"
         className="pointer-events-none relative z-20 flex justify-center -mt-2"
       >
         <MaskingTapeStrip
@@ -42,7 +110,7 @@ export function DeskCollageSection({
       ) : null}
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
+        <div data-scroll="desk-heading" className="max-w-3xl">
           <p
             className="font-body text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em]"
             style={{ color: PALETTE.accentYellow }}
@@ -63,6 +131,7 @@ export function DeskCollageSection({
           <div className="flex flex-col gap-7 md:col-span-5">
             <div className="flex flex-col">
               <div
+                data-scroll="desk-sticky"
                 style={{
                   backgroundColor: PALETTE.stickyYellow,
                   color: PALETTE.inkKraft,
@@ -102,6 +171,7 @@ export function DeskCollageSection({
 
               {/* Torn white workshop receipt peeking underneath */}
               <div
+                data-scroll="desk-receipt"
                 style={{ filter: "drop-shadow(3px 4px 0 #241612)" }}
                 className="relative z-0 -mt-3 md:rotate-1"
               >
@@ -139,11 +209,12 @@ export function DeskCollageSection({
             </div>
 
             {/* Pinned editorial Lemon Print card */}
-            <TapedCard
-              tiltDeg={-2}
-              tapePosition="top"
-              className="mx-auto w-full max-w-sm md:mx-0"
-            >
+            <div data-scroll="desk-lemon">
+              <TapedCard
+                tiltDeg={-2}
+                tapePosition="top"
+                className="mx-auto w-full max-w-sm md:mx-0"
+              >
               <div className="flex items-center justify-between gap-2">
                 <StickerBadge
                   bgColor={PALETTE.accentLime}
@@ -174,11 +245,12 @@ export function DeskCollageSection({
                 {DESK_COLLAGE.lemonCard.caption}
               </p>
             </TapedCard>
+            </div>
           </div>
 
           {/* Right/Center columns: Corrugated Kraft Cardboard Box (#D4A373) + Striped Giftbox TapedCard */}
           <div className="flex flex-col items-center gap-8 md:col-span-7">
-            <div className="flex w-full flex-col items-center">
+            <div data-scroll="desk-kraft" className="flex w-full flex-col items-center">
               <div className="relative z-20 -mb-5">
                 <MaskingTapeStrip
                   orientation="vertical"
@@ -227,11 +299,12 @@ export function DeskCollageSection({
             </div>
 
             {/* Tilted pinned Discovery Giftbox photo card */}
-            <TapedCard
-              tiltDeg={2}
-              tapePosition="corners"
-              className="w-full max-w-md md:self-end"
-            >
+            <div data-scroll="desk-giftbox" className="w-full max-w-md md:self-end">
+              <TapedCard
+                tiltDeg={2}
+                tapePosition="corners"
+                className="w-full"
+              >
               <div className="overflow-hidden rounded-xl border-2 border-[#241612] bg-[#F8C8DC]">
                 <Image
                   src={EDITORIAL_IMAGES.deskStripedGiftbox.src}
@@ -250,6 +323,7 @@ export function DeskCollageSection({
                 {DESK_COLLAGE.giftBox.caption}
               </p>
             </TapedCard>
+            </div>
           </div>
         </div>
       </div>

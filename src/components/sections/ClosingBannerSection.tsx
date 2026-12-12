@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRef } from "react";
 import { Mail, MapPin } from "lucide-react";
 import {
   CLOSING_BANNER,
@@ -9,14 +10,61 @@ import {
   TRADE_CONTACT,
 } from "@/config/brand";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
+import { useScrollChoreography } from "@/components/motion/useScrollChoreography";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { MaskingTapeStrip } from "@/components/ui/TapedCard";
 
 export function ClosingBannerSection() {
   const { openDrawer } = useStockistDrawer();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useScrollChoreography(sectionRef, (_ctx, gsap) => {
+    const scope = sectionRef.current;
+    if (!scope) return;
+
+    const mm = gsap.matchMedia();
+    const scrubRange = {
+      trigger: scope,
+      start: "top 92%",
+      end: "center center",
+      scrub: 0.6,
+    };
+
+    mm.add("(min-width: 768px)", () => {
+      gsap.fromTo(
+        '[data-scroll="closing-left"]',
+        { x: -18, rotation: -1.5 },
+        { x: 0, rotation: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+      gsap.fromTo(
+        '[data-scroll="closing-right"]',
+        { x: 18, rotation: 1.5 },
+        { x: 0, rotation: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+      gsap.fromTo(
+        '[data-scroll="closing-bridge"]',
+        { scale: 1.16, rotation: -7 },
+        { scale: 1, rotation: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+    });
+
+    mm.add("(max-width: 767px)", () => {
+      gsap.fromTo(
+        '[data-scroll="closing-left"]',
+        { y: 14 },
+        { y: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+      gsap.fromTo(
+        '[data-scroll="closing-right"]',
+        { y: 18 },
+        { y: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+    });
+  });
 
   return (
     <section
+      ref={sectionRef}
       id={CLOSING_BANNER.id}
       className="relative overflow-x-clip paper-grain py-12 sm:py-16"
       style={{ backgroundColor: PALETTE.bgPink, color: PALETTE.inkKraft }}
@@ -45,6 +93,7 @@ export function ClosingBannerSection() {
         <div className="relative grid grid-cols-1 items-stretch gap-6 md:grid-cols-12 md:gap-5">
           {/* Left Squircle: Full-bleed Studio Portrait with clean bottom caption bar */}
           <div
+            data-scroll="closing-left"
             style={{
               backgroundColor: PALETTE.bgPlum,
               color: PALETTE.inkCream,
@@ -88,6 +137,7 @@ export function ClosingBannerSection() {
           {/* Desktop Center Seam Bridge: Vertical translucent MaskingTapeStrip */}
           <div
             aria-hidden="true"
+            data-scroll="closing-bridge"
             className="pointer-events-none hidden md:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30"
           >
             <MaskingTapeStrip
@@ -99,6 +149,7 @@ export function ClosingBannerSection() {
 
           {/* Right Squircle: Solid Royal Plum Conversion Card */}
           <div
+            data-scroll="closing-right"
             style={{
               backgroundColor: PALETTE.bgPlum,
               color: PALETTE.inkCream,

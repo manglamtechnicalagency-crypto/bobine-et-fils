@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { PALETTE, SKUS, USE_CASES } from "@/config/brand";
 import type { UseCaseId } from "@/types/brand";
 import type { UseCaseSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
+import { useScrollChoreography } from "@/components/motion/useScrollChoreography";
 import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
@@ -17,9 +18,48 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
     USE_CASES.items[0].id
   );
   const { reducedMotion, playTactileSound } = useMotionPreferences();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useScrollChoreography(sectionRef, (_ctx, gsap) => {
+    const scope = sectionRef.current;
+    if (!scope) return;
+
+    const cards = scope.querySelectorAll('[data-scroll="usecase-card"]');
+    cards.forEach((card) => {
+      if (card.getBoundingClientRect().top > window.innerHeight * 0.9) {
+        gsap.from(card, {
+          y: 20,
+          duration: 0.26,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      }
+    });
+
+    gsap.fromTo(
+      '[data-scroll="usecase-header-roll"]',
+      { rotation: -16 },
+      {
+        rotation: 24,
+        ease: "none",
+        scrollTrigger: {
+          trigger: scope,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.5,
+        },
+      }
+    );
+  });
 
   return (
     <section
+      ref={sectionRef}
       id={USE_CASES.id}
       className="relative overflow-x-clip paper-grain py-14 sm:py-20"
       style={{ backgroundColor: PALETTE.bgPink, color: PALETTE.bgPlum }}
@@ -56,6 +96,7 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
             return (
               <div
                 key={item.id}
+                data-scroll="usecase-card"
                 style={{
                   backgroundColor: PALETTE.inkCream,
                   color: PALETTE.inkKraft,
@@ -92,12 +133,14 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                     </span>
 
                     <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#241612]/30 bg-[#F3E7C9] px-3 py-1 font-body text-xs font-extrabold text-[#24101E]">
-                      <SkuRollGraphic
-                        sku={sku}
-                        size="sm"
-                        backdropTone={PALETTE.inkCream}
-                        className="h-6 w-6"
-                      />
+                      <span data-scroll="usecase-header-roll" className="inline-flex">
+                        <SkuRollGraphic
+                          sku={sku}
+                          size="sm"
+                          backdropTone={PALETTE.inkCream}
+                          className="h-6 w-6"
+                        />
+                      </span>
                       <span>{item.skuLabel}</span>
                     </span>
                   </span>

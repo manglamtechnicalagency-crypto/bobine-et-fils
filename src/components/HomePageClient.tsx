@@ -11,6 +11,7 @@ import {
 import type { SkuId } from "@/types/brand";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
 import { PreloaderCurtain } from "@/components/motion/PreloaderCurtain";
+import { ScrollTapeProgress } from "@/components/motion/ScrollTapeProgress";
 import { TextUnfold } from "@/components/motion/TextUnfold";
 import { CurvedMarquee } from "@/components/motion/CurvedMarquee";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -64,6 +65,7 @@ export function HomePageClient() {
   return (
     <>
       <PreloaderCurtain />
+      <ScrollTapeProgress />
 
       <main id="main-content" tabIndex={-1}>
         <HeroSection

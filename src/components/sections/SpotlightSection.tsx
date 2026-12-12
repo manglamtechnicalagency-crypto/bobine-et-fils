@@ -7,6 +7,7 @@ import type { SpotlightSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { CurveDivider } from "@/components/layout/CurveDivider";
+import { useScrollChoreography } from "@/components/motion/useScrollChoreography";
 import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
@@ -19,7 +20,57 @@ export function SpotlightSection({
   const [detailsOpen, setDetailsOpen] = useState(false);
   const { playTactileSound } = useMotionPreferences();
   const { openDrawer } = useStockistDrawer();
+  const sectionRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  useScrollChoreography(sectionRef, (_ctx, gsap) => {
+    const scope = sectionRef.current;
+    if (!scope) return;
+
+    const scrubCfg = {
+      trigger: scope,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 0.55,
+    };
+
+    gsap.fromTo(
+      '[data-scroll="spotlight-roll"]',
+      { rotation: -22, scale: 0.94 },
+      { rotation: 30, scale: 1.04, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    gsap.fromTo(
+      '[data-scroll="spotlight-card-left"]',
+      { y: 20 },
+      { y: -20, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    gsap.fromTo(
+      '[data-scroll="spotlight-card-right"]',
+      { y: -16 },
+      { y: 20, ease: "none", scrollTrigger: scrubCfg }
+    );
+
+    const specItems = scope.querySelectorAll('[data-scroll="spotlight-spec"]');
+    if (
+      specItems.length > 0 &&
+      specItems[0].getBoundingClientRect().top > window.innerHeight * 0.9
+    ) {
+      gsap.from(specItems, {
+        y: 16,
+        duration: 0.25,
+        stagger: 0.05,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: specItems[0],
+          start: "top 88%",
+          once: true,
+        },
+      });
+    }
+  });
 
   const activeIndex = Math.max(
     0,
@@ -71,6 +122,7 @@ export function SpotlightSection({
 
   return (
     <section
+      ref={sectionRef}
       id={SPOTLIGHT_UI.id}
       className="relative overflow-x-clip paper-grain transition-colors duration-300"
       style={{
@@ -180,7 +232,7 @@ export function SpotlightSection({
           {/* Stage Grid: Flanking Tilted Lifestyle Cards + Centered SkuRollGraphic */}
           <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Lifestyle Card */}
-            <div className="order-2 lg:order-1 lg:col-span-3">
+            <div data-scroll="spotlight-card-left" className="order-2 lg:order-1 lg:col-span-3">
               <TapedCard
                 tiltDeg={activeSku.cards[0].tiltDeg}
                 tapePosition="corners"
@@ -217,7 +269,10 @@ export function SpotlightSection({
 
             {/* Center Roll + Description + Torn-Sticker TactileButton CTA */}
             <div className="order-1 flex flex-col items-center text-center lg:order-2 lg:col-span-6">
-              <div className="relative flex items-center justify-center py-2">
+              <div
+                data-scroll="spotlight-roll"
+                className="relative flex items-center justify-center py-2 will-change-transform"
+              >
                 <SkuRollGraphic
                   sku={activeSku}
                   size="lg"
@@ -250,7 +305,7 @@ export function SpotlightSection({
             </div>
 
             {/* Right Lifestyle Card */}
-            <div className="order-3 lg:col-span-3">
+            <div data-scroll="spotlight-card-right" className="order-3 lg:col-span-3">
               <TapedCard
                 tiltDeg={activeSku.cards[1].tiltDeg}
                 tapePosition="corners"
@@ -354,6 +409,7 @@ export function SpotlightSection({
               ).map((key) => (
                 <div
                   key={key}
+                  data-scroll="spotlight-spec"
                   style={{
                     backgroundColor: PALETTE.inkCream,
                     color: PALETTE.inkKraft,

@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
 import { Instagram, Mail, MapPin } from "lucide-react";
 import { FOOTER, PALETTE, TRADE_CONTACT } from "@/config/brand";
 import type { FooterLinkItem } from "@/types/brand";
 import type { FooterSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
+import { useScrollChoreography } from "@/components/motion/useScrollChoreography";
 import { CurveDivider } from "@/components/layout/CurveDivider";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { FooterPhysicsFallback } from "@/components/ui/FooterPhysicsFallback";
@@ -23,6 +25,28 @@ export function FooterSection({
 }: FooterSectionProps) {
   const { playTactileSound } = useMotionPreferences();
   const { openDrawer } = useStockistDrawer();
+  const footerRef = useRef<HTMLElement | null>(null);
+
+  useScrollChoreography(footerRef, (_ctx, gsap) => {
+    const scope = footerRef.current;
+    if (!scope) return;
+
+    const wordmark = scope.querySelector('[data-scroll="footer-wordmark"]');
+    if (wordmark && wordmark.getBoundingClientRect().top > window.innerHeight * 0.92) {
+      gsap.from(wordmark, {
+        y: 18,
+        scale: 0.96,
+        duration: 0.26,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: wordmark,
+          start: "top 90%",
+          once: true,
+        },
+      });
+    }
+  });
 
   const renderFooterLink = (link: FooterLinkItem) => {
     if (link.skuId) {
@@ -112,6 +136,7 @@ export function FooterSection({
 
   return (
     <footer
+      ref={footerRef}
       id={FOOTER.id}
       className="relative overflow-x-clip paper-grain"
       style={{ backgroundColor: PALETTE.bgPlum, color: PALETTE.inkCream }}
@@ -151,7 +176,7 @@ export function FooterSection({
         </div>
 
         {/* Centered Stacked Brand Wordmark + Social/Contact Actions cleanly separated ABOVE physics stage */}
-        <div className="mt-14 flex flex-col items-center text-center">
+        <div data-scroll="footer-wordmark" className="mt-14 flex flex-col items-center text-center">
           <div className="flex flex-col items-center select-none">
             <span className="sr-only">{FOOTER.wordmarkTop} — </span>
             <StickerBadge
