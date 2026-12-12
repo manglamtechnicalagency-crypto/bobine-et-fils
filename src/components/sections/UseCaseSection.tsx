@@ -1,15 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { PALETTE, SKUS, USE_CASES } from "@/config/brand";
 import type { UseCaseId } from "@/types/brand";
 import type { UseCaseSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
-import { MaskingTapeStrip } from "@/components/ui/MaskingTapeStrip";
+import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
-import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
+import { TapedCard } from "@/components/ui/TapedCard";
 
 export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
   const [activeId, setActiveId] = useState<UseCaseId | null>(
@@ -91,9 +92,10 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                     </span>
 
                     <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#241612]/30 bg-[#F3E7C9] px-3 py-1 font-body text-xs font-extrabold text-[#24101E]">
-                      <TapeRollGraphic
+                      <SkuRollGraphic
                         sku={sku}
                         size="sm"
+                        backdropTone={PALETTE.inkCream}
                         className="h-6 w-6"
                       />
                       <span>{item.skuLabel}</span>
@@ -143,31 +145,29 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                         </div>
                       </div>
 
-                      {/* Lane 2: Pinned Tilted Card with MaskingTapeStrip */}
+                      {/* Lane 2: Pinned Tilted TapedCard with Editorial Photo */}
                       <div className="lg:col-span-4">
-                        <article
-                          style={{
-                            backgroundColor: PALETTE.inkCream,
-                            color: PALETTE.inkKraft,
-                          }}
-                          className="relative rounded-2xl border-2 border-[#241612] px-5 pt-8 pb-5 shadow-[4px_5px_0_#241612] -rotate-1"
-                        >
-                          <MaskingTapeStrip
-                            rotationDeg={-6}
-                            className="absolute -top-3 left-1/2 -translate-x-1/2 z-20"
-                          />
-                          <div className="relative z-10">
-                            <h3 className="font-body text-sm font-extrabold uppercase tracking-wide text-[#24101E]">
-                              {item.cardTitle}
-                            </h3>
-                            <p className="mt-1 font-body text-xs sm:text-sm leading-[1.45] text-[#24101E]">
-                              {item.cardCaption}
-                            </p>
+                        <TapedCard tiltDeg={-1} tapePosition="top">
+                          <div className="overflow-hidden rounded-xl border-2 border-[#241612] bg-[#F3E7C9]">
+                            <Image
+                              src={item.image.src}
+                              alt={item.image.alt}
+                              width={item.image.width}
+                              height={item.image.height}
+                              sizes="(max-width: 1024px) 100vw, 360px"
+                              className="aspect-[4/3] w-full object-cover"
+                            />
                           </div>
-                        </article>
+                          <h3 className="mt-3 font-body text-sm font-extrabold uppercase tracking-wide text-[#24101E]">
+                            {item.cardTitle}
+                          </h3>
+                          <p className="mt-1 font-body text-xs sm:text-sm leading-[1.45] text-[#24101E]">
+                            {item.cardCaption}
+                          </p>
+                        </TapedCard>
                       </div>
 
-                      {/* Lane 3: Arrow + Rotating/Static TapeRollGraphic Badge */}
+                      {/* Lane 3: Arrow + Rotating/Static SkuRollGraphic Badge */}
                       <div className="flex items-center justify-center gap-3 lg:col-span-3">
                         <svg
                           aria-hidden="true"
@@ -192,9 +192,10 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                               : "motion-safe:animate-[spin_18s_linear_infinite]"
                           }
                         >
-                          <TapeRollGraphic
+                          <SkuRollGraphic
                             sku={sku}
                             size="sm"
+                            backdropTone={PALETTE.inkCream}
                             className="h-24 w-24"
                           />
                         </div>

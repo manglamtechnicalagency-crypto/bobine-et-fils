@@ -4,7 +4,7 @@ import { BRAND, PALETTE } from "@/config/brand";
 import type { HeroSectionProps } from "@/types/components";
 import { CurveDivider } from "@/components/layout/CurveDivider";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
-import { BrandStickerLogo } from "@/components/ui/BrandStickerLogo";
+import { StickerBadge } from "@/components/ui/StickerBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { HeroTapeFallback } from "@/components/ui/HeroTapeFallback";
 
@@ -27,7 +27,7 @@ export function HeroSection({ sectionRef, tapeSceneSlot }: HeroSectionProps) {
             >
               <span className="inline-flex flex-wrap items-center gap-x-2.5 sm:gap-x-3.5 gap-y-2 -rotate-[1.8deg] origin-left">
                 <span>{BRAND.heroLine1Prefix}</span>{" "}
-                <BrandStickerLogo size="md" decorative />{" "}
+                <StickerBadge variant="logo" size="md" decorative />{" "}
                 <span>
                   {BRAND.heroBadgeText} {BRAND.heroLine1Suffix}
                 </span>

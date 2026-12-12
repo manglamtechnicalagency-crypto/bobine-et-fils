@@ -1,4 +1,5 @@
 import type {
+  EditorialImageAsset,
   FooterColumn,
   NavLinkItem,
   ReceiptLineItem,
@@ -20,7 +21,7 @@ export const PALETTE = {
   inkCream: "#FFF7F0",
   stickyYellow: "#F6DF34",
   displayYellow: "#E8ED28",
-  tapeTranslucent: "rgba(255, 249, 208, 0.72)",
+  tapeTranslucent: "rgba(255, 249, 208, 0.74)",
   tapeCream: "#FFF9D0",
   accentLime: "#C9E928",
   accentYellow: "#F6D32A",
@@ -40,6 +41,63 @@ export const PRELOADER_BANDS: readonly string[] = [
   "#48C2F4",
   "#681856",
 ] as const;
+
+export const EDITORIAL_IMAGES = {
+  deskLemonPrint: {
+    src: "/images/desk-lemon-print.webp",
+    alt: "Lemon botanical studio print pinned to a corkboard with yellow masking tape strips",
+    width: 800,
+    height: 1000,
+  },
+  deskStripedGiftbox: {
+    src: "/images/desk-striped-giftbox.webp",
+    alt: "Striped studio discovery giftbox sealed with kraft and colored Bobine & Fils rolls",
+    width: 900,
+    height: 900,
+  },
+  spotlightCraftLeft: {
+    src: "/images/spotlight-craft-left.webp",
+    alt: "Maker masking crisp geometric lines on textured studio paper with Painter's Tape",
+    width: 800,
+    height: 1000,
+  },
+  spotlightCraftRight: {
+    src: "/images/spotlight-craft-right.webp",
+    alt: "Workshop tabletop with fresh paint swatches, brushes, and wound cardboard tape cores",
+    width: 800,
+    height: 1000,
+  },
+  usecaseCreate: {
+    src: "/images/usecase-create.webp",
+    alt: "Artist stretching heavy watercolor paper onto a wooden board with clean-edge tape",
+    width: 960,
+    height: 720,
+  },
+  usecaseRepair: {
+    src: "/images/usecase-repair.webp",
+    alt: "Hands tearing woven cloth gaffer tape to reinforce a workshop cable and canvas cover",
+    width: 960,
+    height: 720,
+  },
+  usecaseProtect: {
+    src: "/images/usecase-protect.webp",
+    alt: "Kraft shipping cartons sealed securely in an H-pattern with 48 mm parcel tape",
+    width: 960,
+    height: 720,
+  },
+  usecaseMount: {
+    src: "/images/usecase-mount.webp",
+    alt: "Framed studio print mounted flush to a gallery wall using invisible double-sided film",
+    width: 960,
+    height: 720,
+  },
+  closingRainbowPortrait: {
+    src: "/images/closing-rainbow-portrait.webp",
+    alt: "Studio portrait holding a stacked rainbow tower of all five Bobine & Fils rolls",
+    width: 800,
+    height: 1000,
+  },
+} as const satisfies Record<string, EditorialImageAsset>;
 
 export const BRAND = {
   name: "BOBINE & FILS",
@@ -78,14 +136,14 @@ export const SKU_RECORD: Record<SkuKey, SkuItem> = {
     category: "Packaging & Heavy Hold",
     accentColor: PALETTE.accentLime,
     coreColor: PALETTE.bgKraft,
-    coreSpec: "48MM • 66M",
+    coreSpec: "48MM • 50M",
     spotlightBg: "#1B5E3A",
     spotlightInk: PALETTE.inkCream,
     badgeInk: PALETTE.inkKraft,
     rimText: "PARCEL TAPE • ADHÉSIF COLIS • BOBINE & FILS •",
     specs: {
       width: "48 mm",
-      length: "66 m",
+      length: "50 m",
       adhesion: "High-tack grip (32 N/cm)",
       finish: "Low-noise reinforced polypropylene",
     },
@@ -157,13 +215,13 @@ export const SKU_RECORD: Record<SkuKey, SkuItem> = {
     category: "Invisible Mounting",
     accentColor: PALETTE.accentCyan,
     coreColor: PALETTE.bgKraft,
-    coreSpec: "19MM • 25M",
+    coreSpec: "25MM • 25M",
     spotlightBg: "#2146B5",
     spotlightInk: PALETTE.inkCream,
     badgeInk: PALETTE.inkKraft,
     rimText: "DOUBLE-SIDED • BOBINE & FILS •",
     specs: {
-      width: "19 mm",
+      width: "25 mm",
       length: "25 m",
       adhesion: "Permanent dual-bond (28 N/cm)",
       finish: "Ultra-thin clear acrylic film",
@@ -296,6 +354,7 @@ export const STOCKISTS: readonly StockistItem[] = [
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=42+rue+de+Bretagne+75003+Paris",
     skusCarried: ["parcel", "painter", "doubleSided", "gaffer", "desk"],
+    availableSkus: ["parcel", "painter", "doubleSided", "gaffer", "desk"],
     specialty: "Full range & studio editions",
   },
   {
@@ -309,6 +368,7 @@ export const STOCKISTS: readonly StockistItem[] = [
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=18+grande+rue+de+la+Croix-Rousse+69004+Lyon",
     skusCarried: ["parcel", "gaffer"],
+    availableSkus: ["parcel", "gaffer"],
     specialty: "Cloth Gaffer, Parcel & pro tools",
   },
   {
@@ -322,6 +382,7 @@ export const STOCKISTS: readonly StockistItem[] = [
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=9+rue+Crebillon+44000+Nantes",
     skusCarried: ["painter", "doubleSided", "desk"],
+    availableSkus: ["painter", "doubleSided", "desk"],
     specialty: "Painter's Tape, Double-Sided & Desk Tape",
   },
   {
@@ -335,12 +396,16 @@ export const STOCKISTS: readonly StockistItem[] = [
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=74+rue+Notre-Dame+33000+Bordeaux",
     skusCarried: ["parcel", "painter", "doubleSided", "gaffer", "desk"],
+    availableSkus: ["parcel", "painter", "doubleSided", "gaffer", "desk"],
     specialty: "Discovery boxes & pro restocks",
   },
 ] as const;
 
+export const tradeEmail = "hello@bobine-et-fils.com" as const;
+
 export const TRADE_CONTACT: TradeContactInfo = {
-  email: "hello@bobine-et-fils.com",
+  email: tradeEmail,
+  tradeEmail,
   subject: "Wholesale & Stockist Inquiry — Bobine & Fils",
   ctaLabel: "Stock Bobine & Fils (Trade Inquiries)",
   heading: "Flagship Stockists (France) & Trade Orders",
@@ -417,6 +482,7 @@ export const USE_CASES = {
       cardTitle: "SURGICAL MASKING",
       cardCaption: "Zero bleed on matte plaster, varnished wood, or foam core.",
       accentColor: PALETTE.accentYellow,
+      image: EDITORIAL_IMAGES.usecaseCreate,
     },
     {
       id: "reparer",
@@ -429,6 +495,7 @@ export const USE_CASES = {
       cardTitle: "EXPRESS RESCUE",
       cardCaption: "Tears clean by hand; resists water and heavy abrasion.",
       accentColor: PALETTE.accentCobalt,
+      image: EDITORIAL_IMAGES.usecaseRepair,
     },
     {
       id: "proteger",
@@ -441,6 +508,7 @@ export const USE_CASES = {
       cardTitle: "HIGH-GRIP SEALING",
       cardCaption: "Instant tack on recycled kraft even in cool weather.",
       accentColor: PALETTE.accentLime,
+      image: EDITORIAL_IMAGES.usecaseProtect,
     },
     {
       id: "monter",
@@ -453,6 +521,7 @@ export const USE_CASES = {
       cardTitle: "INVISIBLE MOUNTING",
       cardCaption: "Zero-bulk dual-tack film for wood, tile, and smooth metal.",
       accentColor: PALETTE.accentCyan,
+      image: EDITORIAL_IMAGES.usecaseMount,
     },
   ] as readonly UseCaseItem[],
 } as const;
@@ -476,6 +545,10 @@ export const SPOTLIGHT_UI = {
     spec: "TECH SPEC",
     tip: "PRO TIP",
   },
+  lifestyleImages: [
+    EDITORIAL_IMAGES.spotlightCraftLeft,
+    EDITORIAL_IMAGES.spotlightCraftRight,
+  ] as [EditorialImageAsset, EditorialImageAsset],
 } as const;
 
 export const CLOSING_BANNER = {

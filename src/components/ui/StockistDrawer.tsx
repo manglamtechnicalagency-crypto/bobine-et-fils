@@ -45,7 +45,7 @@ export function StockistDrawer() {
       ? STOCKISTS
       : STOCKISTS.filter((stockist) => stockist.city === activeCity);
 
-  const tradeMailtoHref = `mailto:${TRADE_CONTACT.email}?subject=${encodeURIComponent(
+  const tradeMailtoHref = `mailto:${TRADE_CONTACT.tradeEmail}?subject=${encodeURIComponent(
     TRADE_CONTACT.subject
   )}`;
 
@@ -334,21 +334,23 @@ export function StockistDrawer() {
                   aria-label={`${stockist.shopName} — carried rolls`}
                   className="mt-3 flex flex-wrap gap-1.5 border-t border-[#241612]/20 pt-3"
                 >
-                  {stockist.skusCarried.map((skuKey) => {
-                    const sku = SKU_RECORD[skuKey];
-                    return (
-                      <li
-                        key={sku.id}
-                        style={{
-                          backgroundColor: sku.accentColor,
-                          color: sku.badgeInk,
-                        }}
-                        className="rounded-full border border-[#241612] px-2.5 py-0.5 font-body text-[11px] font-extrabold"
-                      >
-                        {sku.tabLabel}
-                      </li>
-                    );
-                  })}
+                  {(stockist.availableSkus ?? stockist.skusCarried).map(
+                    (skuKey) => {
+                      const sku = SKU_RECORD[skuKey];
+                      return (
+                        <li
+                          key={sku.id}
+                          style={{
+                            backgroundColor: sku.accentColor,
+                            color: sku.badgeInk,
+                          }}
+                          className="rounded-full border border-[#241612] px-2.5 py-0.5 font-body text-[11px] font-extrabold"
+                        >
+                          {sku.tabLabel}
+                        </li>
+                      );
+                    }
+                  )}
                 </ul>
               </article>
             ))}

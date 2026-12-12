@@ -1,16 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { PALETTE, SKUS, SPOTLIGHT_UI } from "@/config/brand";
 import type { SpotlightSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { CurveDivider } from "@/components/layout/CurveDivider";
-import { MaskingTapeStrip } from "@/components/ui/MaskingTapeStrip";
+import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
-import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
-import { TornStickerButton } from "@/components/ui/TornStickerButton";
+import { TapedCard } from "@/components/ui/TapedCard";
 
 export function SpotlightSection({
   activeSkuId,
@@ -66,6 +66,8 @@ export function SpotlightSection({
         }
       : {}),
   };
+
+  const [leftPhoto, rightPhoto] = SPOTLIGHT_UI.lifestyleImages;
 
   return (
     <section
@@ -149,7 +151,7 @@ export function SpotlightSection({
           aria-labelledby={`sku-tab-${activeSku.id}`}
           className="mt-10"
         >
-          {/* Oversized SKU Title — cleanly separated above center TapeRollGraphic */}
+          {/* Oversized SKU Title — cleanly separated above center SkuRollGraphic */}
           <div className="flex flex-col items-center text-center">
             <StickerBadge
               bgColor={activeSku.accentColor}
@@ -175,23 +177,25 @@ export function SpotlightSection({
             </p>
           </div>
 
-          {/* Stage Grid: Flanking Tilted Lifestyle Cards + Centered TapeRollGraphic */}
+          {/* Stage Grid: Flanking Tilted Lifestyle Cards + Centered SkuRollGraphic */}
           <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Lifestyle Card */}
             <div className="order-2 lg:order-1 lg:col-span-3">
-              <article
-                style={{
-                  backgroundColor: PALETTE.inkCream,
-                  color: PALETTE.inkKraft,
-                  transform: `rotate(${activeSku.cards[0].tiltDeg}deg)`,
-                }}
-                className="relative rounded-2xl border-2 border-[#241612] px-5 pt-8 pb-6 shadow-[4px_5px_0_#241612]"
+              <TapedCard
+                tiltDeg={activeSku.cards[0].tiltDeg}
+                tapePosition="corners"
               >
-                <MaskingTapeStrip
-                  rotationDeg={-12}
-                  className="absolute -top-3 left-4 z-20"
-                />
-                <div className="relative z-10">
+                <div className="overflow-hidden rounded-xl border-2 border-[#241612] bg-[#F3E7C9]">
+                  <Image
+                    src={leftPhoto.src}
+                    alt={leftPhoto.alt}
+                    width={leftPhoto.width}
+                    height={leftPhoto.height}
+                    sizes="(max-width: 1024px) 100vw, 280px"
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                </div>
+                <div className="mt-3.5">
                   <span
                     style={{
                       backgroundColor: activeSku.accentColor,
@@ -201,20 +205,20 @@ export function SpotlightSection({
                   >
                     {SPOTLIGHT_UI.cardVariantLabels[activeSku.cards[0].variant]}
                   </span>
-                  <h3 className="mt-3 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#24101E]">
+                  <h3 className="mt-2.5 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#24101E]">
                     {activeSku.cards[0].title}
                   </h3>
-                  <p className="mt-1.5 font-body text-sm leading-[1.45] text-[#24101E]">
+                  <p className="mt-1 font-body text-sm leading-[1.45] text-[#24101E]">
                     {activeSku.cards[0].caption}
                   </p>
                 </div>
-              </article>
+              </TapedCard>
             </div>
 
-            {/* Center Roll + Description + TornStickerButton CTA */}
+            {/* Center Roll + Description + Torn-Sticker TactileButton CTA */}
             <div className="order-1 flex flex-col items-center text-center lg:order-2 lg:col-span-6">
               <div className="relative flex items-center justify-center py-2">
-                <TapeRollGraphic
+                <SkuRollGraphic
                   sku={activeSku}
                   size="lg"
                   backdropTone={activeSku.spotlightBg}
@@ -230,7 +234,8 @@ export function SpotlightSection({
               </p>
 
               <div className="mt-6">
-                <TornStickerButton
+                <TactileButton
+                  variant="torn-sticker"
                   size="lg"
                   soundKind="peel"
                   aria-expanded={detailsOpen}
@@ -240,25 +245,27 @@ export function SpotlightSection({
                   {detailsOpen
                     ? SPOTLIGHT_UI.closeDetailsLabel
                     : activeSku.ctaLabel}
-                </TornStickerButton>
+                </TactileButton>
               </div>
             </div>
 
             {/* Right Lifestyle Card */}
             <div className="order-3 lg:col-span-3">
-              <article
-                style={{
-                  backgroundColor: PALETTE.inkCream,
-                  color: PALETTE.inkKraft,
-                  transform: `rotate(${activeSku.cards[1].tiltDeg}deg)`,
-                }}
-                className="relative rounded-2xl border-2 border-[#241612] px-5 pt-8 pb-6 shadow-[4px_5px_0_#241612]"
+              <TapedCard
+                tiltDeg={activeSku.cards[1].tiltDeg}
+                tapePosition="corners"
               >
-                <MaskingTapeStrip
-                  rotationDeg={8}
-                  className="absolute -top-3 right-4 z-20"
-                />
-                <div className="relative z-10">
+                <div className="overflow-hidden rounded-xl border-2 border-[#241612] bg-[#F3E7C9]">
+                  <Image
+                    src={rightPhoto.src}
+                    alt={rightPhoto.alt}
+                    width={rightPhoto.width}
+                    height={rightPhoto.height}
+                    sizes="(max-width: 1024px) 100vw, 280px"
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                </div>
+                <div className="mt-3.5">
                   <span
                     style={{
                       backgroundColor: activeSku.accentColor,
@@ -268,14 +275,14 @@ export function SpotlightSection({
                   >
                     {SPOTLIGHT_UI.cardVariantLabels[activeSku.cards[1].variant]}
                   </span>
-                  <h3 className="mt-3 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#24101E]">
+                  <h3 className="mt-2.5 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#24101E]">
                     {activeSku.cards[1].title}
                   </h3>
-                  <p className="mt-1.5 font-body text-sm leading-[1.45] text-[#24101E]">
+                  <p className="mt-1 font-body text-sm leading-[1.45] text-[#24101E]">
                     {activeSku.cards[1].caption}
                   </p>
                 </div>
-              </article>
+              </TapedCard>
             </div>
           </div>
 

@@ -8,7 +8,7 @@ import type { FooterSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { CurveDivider } from "@/components/layout/CurveDivider";
-import { BrandStickerLogo } from "@/components/ui/BrandStickerLogo";
+import { StickerBadge } from "@/components/ui/StickerBadge";
 import { FooterPhysicsFallback } from "@/components/ui/FooterPhysicsFallback";
 
 const FOOTER_ITEM_CLASS =
@@ -154,7 +154,8 @@ export function FooterSection({
         <div className="mt-14 flex flex-col items-center text-center">
           <div className="flex flex-col items-center select-none">
             <span className="sr-only">{FOOTER.wordmarkTop} — </span>
-            <BrandStickerLogo
+            <StickerBadge
+              variant="logo"
               size="lg"
               decorative
               className="-rotate-2 origin-center"

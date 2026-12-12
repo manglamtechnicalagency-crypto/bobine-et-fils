@@ -11,6 +11,13 @@ export type StockistCityName = Exclude<StockistCity, "All">;
 export type TactileSoundKind = "tap" | "peel" | "snap" | "pop";
 export type FooterLinkAction = "stockists" | "trade";
 
+export interface EditorialImageAsset {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface NavLinkItem {
   label: string;
   href: string;
@@ -59,6 +66,7 @@ export interface UseCaseItem {
   cardTitle: string;
   cardCaption: string;
   accentColor: string;
+  image: EditorialImageAsset;
 }
 
 export interface ReceiptLineItem {
@@ -91,11 +99,13 @@ export interface StockistItem {
   hours: string;
   mapsUrl: string;
   skusCarried: readonly SkuKey[];
+  availableSkus: readonly SkuKey[];
   specialty: string;
 }
 
 export interface TradeContactInfo {
   email: string;
+  tradeEmail: string;
   subject: string;
   ctaLabel: string;
   heading: string;
