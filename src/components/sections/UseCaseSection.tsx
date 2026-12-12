@@ -169,7 +169,7 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div className="px-1 pt-7 pb-2 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                    <div className="px-2 pt-7 pb-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
                       {/* Lane 1: Summary & Direct View Product CTA */}
                       <div className="space-y-5 lg:col-span-5">
                         <p className="font-body text-sm sm:text-base leading-[1.45] text-[#24101E]">
