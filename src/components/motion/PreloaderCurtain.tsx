@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { PRELOADER_BANDS } from "@/config/brand";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
-import { BrandStickerLogo } from "@/components/ui/BrandStickerLogo";
+import { StickerBadge } from "@/components/ui/StickerBadge";
 import type { PreloaderCurtainProps } from "@/types/components";
 
 const SEEN_INTRO_KEY = "seen_intro";
@@ -160,7 +160,7 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
         style={{ zIndex: PRELOADER_BANDS.length + 2 }}
         className="absolute inset-0 flex items-center justify-center p-6"
       >
-        <BrandStickerLogo size="lg" decorative />
+        <StickerBadge variant="logo" size="lg" decorative />
       </div>
     </div>
   );

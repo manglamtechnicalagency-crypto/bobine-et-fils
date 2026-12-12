@@ -215,6 +215,7 @@ export function CurvedMarquee({
         <use
           href={`#${pathId}`}
           aria-hidden="true"
+          focusable="false"
           stroke={PALETTE.inkKraft}
           strokeWidth={58}
           strokeLinecap="round"
@@ -223,6 +224,7 @@ export function CurvedMarquee({
         <use
           href={`#${pathId}`}
           aria-hidden="true"
+          focusable="false"
           stroke={PALETTE.bgPink}
           strokeWidth={52}
           strokeLinecap="round"
@@ -231,6 +233,7 @@ export function CurvedMarquee({
 
         <text
           aria-hidden="true"
+          focusable="false"
           fill={PALETTE.bgPlum}
           fontSize="21"
           fontWeight="800"
@@ -243,12 +246,13 @@ export function CurvedMarquee({
             href={`#${pathId}`}
             startOffset="0"
             aria-hidden="true"
+            focusable="false"
           >
-            <tspan ref={firstUnitRef} aria-hidden="true">
+            <tspan ref={firstUnitRef} aria-hidden="true" focusable="false">
               {unitText}
             </tspan>
             {glyphIndices.slice(1).map((idx) => (
-              <tspan key={idx} aria-hidden="true">
+              <tspan key={idx} aria-hidden="true" focusable="false">
                 {unitText}
               </tspan>
             ))}
@@ -261,6 +265,7 @@ export function CurvedMarquee({
             <g
               key={`glyph-${idx}`}
               aria-hidden="true"
+              focusable="false"
               ref={(el) => {
                 glyphRefs.current[idx] = el;
               }}

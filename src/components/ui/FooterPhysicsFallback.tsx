@@ -3,14 +3,14 @@
 import { FOOTER_PHYSICS_SKUS, PALETTE } from "@/config/brand";
 import type { FooterPhysicsFallbackProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
-import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
+import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 
 export function FooterPhysicsFallback({
   skus = FOOTER_PHYSICS_SKUS,
   onSelectSku,
   className = "",
 }: FooterPhysicsFallbackProps) {
-  const { playTactileSound } = useMotionPreferences();
+  const { reducedMotion, playTactileSound } = useMotionPreferences();
 
   return (
     <div
@@ -28,13 +28,21 @@ export function FooterPhysicsFallback({
                 onSelectSku?.(sku.id);
               }}
               aria-label={`${sku.tabLabel} — ${sku.subtitle}`}
-              className={`group relative flex flex-col items-center rounded-2xl p-2 transition-transform duration-150 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131] cursor-pointer ${tilt}`}
+              className={`group relative flex flex-col items-center rounded-2xl p-2 ${
+                reducedMotion
+                  ? "transition-none"
+                  : "transition-transform duration-150 hover:-translate-y-1.5"
+              } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131] cursor-pointer ${tilt}`}
             >
-              <TapeRollGraphic
+              <SkuRollGraphic
                 sku={sku}
                 size={96}
                 backdropTone={PALETTE.bgPlum}
-                className="w-16 h-16 sm:w-24 sm:h-24 transition-transform group-hover:scale-105"
+                className={`w-16 h-16 sm:w-24 sm:h-24 ${
+                  reducedMotion
+                    ? "transition-none"
+                    : "transition-transform group-hover:scale-105"
+                }`}
               />
               <span
                 style={{

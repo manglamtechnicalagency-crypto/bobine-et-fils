@@ -1,6 +1,6 @@
 import { PALETTE, SKUS } from "@/config/brand";
 import type { HeroTapeFallbackProps } from "@/types/components";
-import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
+import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 
 export function HeroTapeFallback({
   activeSku,
@@ -27,7 +27,7 @@ export function HeroTapeFallback({
           }}
           className="absolute w-[84%] h-[84%] translate-y-3 rounded-full border-[3px] shadow-[6px_12px_0_rgba(36,16,30,0.24)]"
         />
-        <TapeRollGraphic
+        <SkuRollGraphic
           sku={sku}
           size="hero"
           backdropTone={PALETTE.bgPink}

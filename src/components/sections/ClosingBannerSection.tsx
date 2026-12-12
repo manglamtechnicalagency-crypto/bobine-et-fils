@@ -1,102 +1,143 @@
 "use client";
 
+import Image from "next/image";
+import { useRef } from "react";
 import { Mail, MapPin } from "lucide-react";
-import { CLOSING_BANNER, PALETTE, SKUS, TRADE_CONTACT } from "@/config/brand";
-import { CurveDivider } from "@/components/layout/CurveDivider";
+import {
+  CLOSING_BANNER,
+  EDITORIAL_IMAGES,
+  PALETTE,
+  TRADE_CONTACT,
+} from "@/config/brand";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
-import { MaskingTapeStrip } from "@/components/ui/MaskingTapeStrip";
-import { StickerBadge } from "@/components/ui/StickerBadge";
+import { useScrollChoreography } from "@/components/motion/useScrollChoreography";
 import { TactileButton } from "@/components/ui/TactileButton";
-import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
-import { TornStickerButton } from "@/components/ui/TornStickerButton";
-
-const ROLL_TILTS = [
-  "-rotate-3 -translate-y-1",
-  "rotate-3 translate-y-1",
-  "-rotate-2 -translate-y-0.5",
-  "rotate-2 translate-y-1",
-  "-rotate-3",
-] as const;
+import { MaskingTapeStrip } from "@/components/ui/TapedCard";
 
 export function ClosingBannerSection() {
   const { openDrawer } = useStockistDrawer();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useScrollChoreography(sectionRef, (_ctx, gsap) => {
+    const scope = sectionRef.current;
+    if (!scope) return;
+
+    const mm = gsap.matchMedia();
+    const scrubRange = {
+      trigger: scope,
+      start: "top 92%",
+      end: "center center",
+      scrub: 0.6,
+    };
+
+    mm.add("(min-width: 768px)", () => {
+      gsap.fromTo(
+        '[data-scroll="closing-left"]',
+        { x: -18, rotation: -1.5 },
+        { x: 0, rotation: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+      gsap.fromTo(
+        '[data-scroll="closing-right"]',
+        { x: 18, rotation: 1.5 },
+        { x: 0, rotation: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+      gsap.fromTo(
+        '[data-scroll="closing-bridge"]',
+        { scale: 1.16, rotation: -7 },
+        { scale: 1, rotation: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+    });
+
+    mm.add("(max-width: 767px)", () => {
+      gsap.fromTo(
+        '[data-scroll="closing-left"]',
+        { y: 14 },
+        { y: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+      gsap.fromTo(
+        '[data-scroll="closing-right"]',
+        { y: 18 },
+        { y: 0, ease: "none", scrollTrigger: scrubRange }
+      );
+    });
+  });
 
   return (
     <section
+      ref={sectionRef}
       id={CLOSING_BANNER.id}
       className="relative overflow-x-clip paper-grain py-12 sm:py-16"
       style={{ backgroundColor: PALETTE.bgPink, color: PALETTE.inkKraft }}
     >
+      {/* Decorative pink-to-plum curved lower backdrop behind the two squircles */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-1/2 z-0 overflow-hidden"
+      >
+        <svg
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+          className="h-full w-full"
+        >
+          <path
+            d="M0,72 Q720,0 1440,72 L1440,180 Q720,240 0,180 Z"
+            fill={PALETTE.bgPlumDeep}
+            fillOpacity="0.16"
+          />
+        </svg>
+      </div>
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative grid grid-cols-1 items-stretch gap-6 md:grid-cols-12 md:gap-5">
-          {/* Left Squircle Visual Collage Card — all 5 TapeRollGraphic rolls */}
+          {/* Left Squircle: Full-bleed Studio Portrait with clean bottom caption bar */}
           <div
+            data-scroll="closing-left"
             style={{
-              backgroundColor: PALETTE.inkCream,
-              color: PALETTE.inkKraft,
+              backgroundColor: PALETTE.bgPlum,
+              color: PALETTE.inkCream,
             }}
-            className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-[#241612] shadow-[5px_6px_0_#241612] md:col-span-6"
+            className="relative flex flex-col overflow-hidden rounded-[2rem] border-2 border-[#241612] shadow-[5px_6px_0_#241612] md:col-span-6"
           >
-            <div className="p-6 sm:p-8">
-              <StickerBadge
-                bgColor={PALETTE.accentLime}
-                textColor={PALETTE.inkKraft}
-                tiltDeg={-2}
-                showTapeCorners={false}
-                className="text-xs uppercase tracking-wider"
-              >
-                {CLOSING_BANNER.visualBadge}
-              </StickerBadge>
-
-              <h3
-                className="mt-4 font-display uppercase text-3xl sm:text-4xl leading-none tracking-tight"
-                style={{ color: PALETTE.bgPlum }}
-              >
-                {CLOSING_BANNER.visualTitle}
-              </h3>
-
-              {/* 5 Colorful SKU Tape Rolls Editorial Collage (non-overlapping with title/caption) */}
-              <div className="mt-7 mb-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                {SKUS.map((sku, index) => (
-                  <div
-                    key={sku.id}
-                    className={`flex flex-col items-center ${
-                      ROLL_TILTS[index] ?? ""
-                    }`}
-                  >
-                    <TapeRollGraphic
-                      sku={sku}
-                      size="sm"
-                      backdropTone={PALETTE.inkCream}
-                      className="h-[72px] w-[72px] sm:h-20 sm:w-20"
-                    />
-                  </div>
-                ))}
-              </div>
+            <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <Image
+                src={EDITORIAL_IMAGES.closingRainbowPortrait.src}
+                alt={EDITORIAL_IMAGES.closingRainbowPortrait.alt}
+                width={EDITORIAL_IMAGES.closingRainbowPortrait.width}
+                height={EDITORIAL_IMAGES.closingRainbowPortrait.height}
+                sizes="(max-width: 768px) 100vw, 560px"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
 
-            {/* Cream-to-Plum Curved Transition inside visual card */}
-            <div>
-              <CurveDivider
-                topColor={PALETTE.inkCream}
-                bottomColor={PALETTE.bgPlum}
-                variant="wave"
-              />
-              <div
-                style={{
-                  backgroundColor: PALETTE.bgPlum,
-                  color: PALETTE.inkCream,
-                }}
-                className="px-6 py-4 text-xs sm:text-sm font-bold tracking-wide"
-              >
-                {CLOSING_BANNER.visualCaption}
-              </div>
+            <div
+              style={{
+                backgroundColor: PALETTE.bgPlum,
+                color: PALETTE.inkCream,
+              }}
+              className="border-t-2 border-[#241612] px-6 py-4 text-xs sm:text-sm font-bold tracking-wide"
+            >
+              {CLOSING_BANNER.visualCaption}
             </div>
           </div>
 
-          {/* Center Seam Bridge: Vertical translucent MaskingTapeStrip on md:+ only */}
+          {/* Mobile Center Seam Bridge */}
           <div
             aria-hidden="true"
+            className="pointer-events-none flex md:hidden justify-center -my-3 z-30"
+          >
+            <MaskingTapeStrip
+              orientation="horizontal"
+              rotationDeg={-2}
+              className="h-7 w-28 [&>span]:h-full [&>span]:w-full"
+            />
+          </div>
+
+          {/* Desktop Center Seam Bridge: Vertical translucent MaskingTapeStrip */}
+          <div
+            aria-hidden="true"
+            data-scroll="closing-bridge"
             className="pointer-events-none hidden md:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30"
           >
             <MaskingTapeStrip
@@ -106,8 +147,9 @@ export function ClosingBannerSection() {
             />
           </div>
 
-          {/* Right Squircle Solid Plum Conversion Card */}
+          {/* Right Squircle: Solid Royal Plum Conversion Card */}
           <div
+            data-scroll="closing-right"
             style={{
               backgroundColor: PALETTE.bgPlum,
               color: PALETTE.inkCream,
@@ -136,7 +178,8 @@ export function ClosingBannerSection() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <TornStickerButton
+              <TactileButton
+                variant="torn-sticker"
                 size="lg"
                 soundKind="peel"
                 aria-haspopup="dialog"
@@ -148,7 +191,7 @@ export function ClosingBannerSection() {
                   focusable="false"
                 />
                 <span>{CLOSING_BANNER.ctaLabel}</span>
-              </TornStickerButton>
+              </TactileButton>
 
               <TactileButton
                 variant="yellow"

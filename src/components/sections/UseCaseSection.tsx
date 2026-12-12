@@ -1,24 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { PALETTE, SKUS, USE_CASES } from "@/config/brand";
 import type { UseCaseId } from "@/types/brand";
 import type { UseCaseSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
-import { MaskingTapeStrip } from "@/components/ui/MaskingTapeStrip";
+import { useScrollChoreography } from "@/components/motion/useScrollChoreography";
+import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
-import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
+import { TapedCard } from "@/components/ui/TapedCard";
 
 export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
   const [activeId, setActiveId] = useState<UseCaseId | null>(
     USE_CASES.items[0].id
   );
   const { reducedMotion, playTactileSound } = useMotionPreferences();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useScrollChoreography(sectionRef, (_ctx, gsap) => {
+    const scope = sectionRef.current;
+    if (!scope) return;
+
+    const cards = scope.querySelectorAll('[data-scroll="usecase-card"]');
+    cards.forEach((card) => {
+      if (card.getBoundingClientRect().top > window.innerHeight * 0.9) {
+        gsap.from(card, {
+          y: 20,
+          duration: 0.26,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      }
+    });
+
+    gsap.fromTo(
+      '[data-scroll="usecase-header-roll"]',
+      { rotation: -16 },
+      {
+        rotation: 24,
+        ease: "none",
+        scrollTrigger: {
+          trigger: scope,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.5,
+        },
+      }
+    );
+  });
 
   return (
     <section
+      ref={sectionRef}
       id={USE_CASES.id}
       className="relative overflow-x-clip paper-grain py-14 sm:py-20"
       style={{ backgroundColor: PALETTE.bgPink, color: PALETTE.bgPlum }}
@@ -55,6 +96,7 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
             return (
               <div
                 key={item.id}
+                data-scroll="usecase-card"
                 style={{
                   backgroundColor: PALETTE.inkCream,
                   color: PALETTE.inkKraft,
@@ -91,11 +133,14 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                     </span>
 
                     <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#241612]/30 bg-[#F3E7C9] px-3 py-1 font-body text-xs font-extrabold text-[#24101E]">
-                      <TapeRollGraphic
-                        sku={sku}
-                        size="sm"
-                        className="h-6 w-6"
-                      />
+                      <span data-scroll="usecase-header-roll" className="inline-flex">
+                        <SkuRollGraphic
+                          sku={sku}
+                          size="sm"
+                          backdropTone={PALETTE.inkCream}
+                          className="h-6 w-6"
+                        />
+                      </span>
                       <span>{item.skuLabel}</span>
                     </span>
                   </span>
@@ -124,7 +169,7 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div className="px-1 pt-7 pb-2 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                    <div className="px-2 pt-7 pb-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
                       {/* Lane 1: Summary & Direct View Product CTA */}
                       <div className="space-y-5 lg:col-span-5">
                         <p className="font-body text-sm sm:text-base leading-[1.45] text-[#24101E]">
@@ -143,31 +188,29 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                         </div>
                       </div>
 
-                      {/* Lane 2: Pinned Tilted Card with MaskingTapeStrip */}
+                      {/* Lane 2: Pinned Tilted TapedCard with Editorial Photo */}
                       <div className="lg:col-span-4">
-                        <article
-                          style={{
-                            backgroundColor: PALETTE.inkCream,
-                            color: PALETTE.inkKraft,
-                          }}
-                          className="relative rounded-2xl border-2 border-[#241612] px-5 pt-8 pb-5 shadow-[4px_5px_0_#241612] -rotate-1"
-                        >
-                          <MaskingTapeStrip
-                            rotationDeg={-6}
-                            className="absolute -top-3 left-1/2 -translate-x-1/2 z-20"
-                          />
-                          <div className="relative z-10">
-                            <h3 className="font-body text-sm font-extrabold uppercase tracking-wide text-[#24101E]">
-                              {item.cardTitle}
-                            </h3>
-                            <p className="mt-1 font-body text-xs sm:text-sm leading-[1.45] text-[#24101E]">
-                              {item.cardCaption}
-                            </p>
+                        <TapedCard tiltDeg={-1} tapePosition="top">
+                          <div className="overflow-hidden rounded-xl border-2 border-[#241612] bg-[#F3E7C9]">
+                            <Image
+                              src={item.image.src}
+                              alt={item.image.alt}
+                              width={item.image.width}
+                              height={item.image.height}
+                              sizes="(max-width: 1024px) 100vw, 360px"
+                              className="aspect-[4/3] w-full object-cover"
+                            />
                           </div>
-                        </article>
+                          <h3 className="mt-3 font-body text-sm font-extrabold uppercase tracking-wide text-[#24101E]">
+                            {item.cardTitle}
+                          </h3>
+                          <p className="mt-1 font-body text-xs sm:text-sm leading-[1.45] text-[#24101E]">
+                            {item.cardCaption}
+                          </p>
+                        </TapedCard>
                       </div>
 
-                      {/* Lane 3: Arrow + Rotating/Static TapeRollGraphic Badge */}
+                      {/* Lane 3: Arrow + Rotating/Static SkuRollGraphic Badge */}
                       <div className="flex items-center justify-center gap-3 lg:col-span-3">
                         <svg
                           aria-hidden="true"
@@ -192,9 +235,10 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                               : "motion-safe:animate-[spin_18s_linear_infinite]"
                           }
                         >
-                          <TapeRollGraphic
+                          <SkuRollGraphic
                             sku={sku}
                             size="sm"
+                            backdropTone={PALETTE.inkCream}
                             className="h-24 w-24"
                           />
                         </div>

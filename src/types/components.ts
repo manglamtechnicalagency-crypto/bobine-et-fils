@@ -6,7 +6,13 @@ import type {
   Ref,
   RefObject,
 } from "react";
-import type { NavLinkItem, SkuId, SkuItem, TactileSoundKind } from "./brand";
+import type {
+  NavLinkItem,
+  SkuId,
+  SkuItem,
+  StockistCity,
+  TactileSoundKind,
+} from "./brand";
 
 export interface PreloaderCurtainProps {
   onComplete?: () => void;
@@ -103,6 +109,71 @@ export interface MaskingTapeStripProps {
 
 export type TornStickerSerration = "sides" | "bottom";
 export type TornStickerSize = "sm" | "md" | "lg";
+
+export type TactileButtonVariant =
+  | "yellow"
+  | "plum"
+  | "cream"
+  | "lime"
+  | "coral"
+  | "torn-sticker";
+export type TactileButtonSize = "sm" | "md" | "lg";
+
+export interface SharedTactileButtonProps {
+  children: ReactNode;
+  variant?: TactileButtonVariant;
+  size?: TactileButtonSize;
+  serration?: TornStickerSerration;
+  tiltDeg?: number;
+  soundKind?: TactileSoundKind;
+  className?: string;
+}
+
+export type TactileAsButtonProps = SharedTactileButtonProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof SharedTactileButtonProps> & {
+    href?: undefined;
+    buttonRef?: Ref<HTMLButtonElement>;
+  };
+
+export type TactileAsAnchorProps = SharedTactileButtonProps &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof SharedTactileButtonProps> & {
+    href: string;
+    anchorRef?: Ref<HTMLAnchorElement>;
+  };
+
+export type TactileButtonProps = TactileAsButtonProps | TactileAsAnchorProps;
+
+export type StickerBadgeVariant = "pill" | "logo";
+export type StickerBadgeSize = "xs" | "sm" | "md" | "lg";
+
+export interface StickerBadgeProps {
+  children?: ReactNode;
+  variant?: StickerBadgeVariant;
+  size?: StickerBadgeSize;
+  decorative?: boolean;
+  bgColor?: string;
+  textColor?: string;
+  tiltDeg?: number;
+  showTapeCorners?: boolean;
+  "aria-hidden"?: boolean | "true" | "false";
+  className?: string;
+}
+
+export type SkuRollSize = "sm" | "md" | "lg" | "hero" | number;
+
+export interface SkuRollGraphicProps {
+  sku: SkuItem;
+  size?: SkuRollSize;
+  backdropTone?: string;
+  decorative?: boolean;
+  className?: string;
+}
+
+export interface StockistDrawerProps {
+  isOpen?: boolean;
+  initialCity?: StockistCity;
+  onClose?: () => void;
+}
 
 export interface SharedTornStickerProps {
   children: ReactNode;

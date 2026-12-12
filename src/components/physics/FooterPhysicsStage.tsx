@@ -5,7 +5,7 @@ import Matter from "matter-js";
 import { FOOTER, FOOTER_PHYSICS_SKUS } from "@/config/brand";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
 import { FooterPhysicsFallback } from "@/components/ui/FooterPhysicsFallback";
-import { drawTapeRollSprite } from "@/components/ui/TapeRollGraphic";
+import { drawTapeRollSprite } from "@/components/ui/SkuRollGraphic";
 import type { SkuItem } from "@/types/brand";
 import type { FooterPhysicsStageProps } from "@/types/components";
 

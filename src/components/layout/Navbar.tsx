@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { BRAND, NAV_LINKS } from "@/config/brand";
 import type { NavbarProps } from "@/types/components";
-import { BrandStickerLogo } from "@/components/ui/BrandStickerLogo";
-import { TornStickerButton } from "@/components/ui/TornStickerButton";
+import { StickerBadge } from "@/components/ui/StickerBadge";
+import { TactileButton } from "@/components/ui/TactileButton";
 import { useMotionPreferences } from "./MotionPreferencesProvider";
 
 export function Navbar({ links = NAV_LINKS }: NavbarProps) {
@@ -63,7 +63,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
           onClick={() => playTactileSound("tap")}
           className="inline-flex items-center rounded-md px-1 py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A0F3D]"
         >
-          <BrandStickerLogo size="xs" decorative />
+          <StickerBadge variant="logo" size="xs" decorative />
         </a>
 
         {/* Desktop navigation (>= 1024px) */}
@@ -82,18 +82,20 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
             ))}
           </ul>
 
-          <TornStickerButton
+          <TactileButton
+            variant="torn-sticker"
             href={resolveSectionHref(BRAND.primaryCta.href)}
             size="sm"
             serration="sides"
             tiltDeg={-1.5}
           >
             {BRAND.primaryCta.label}
-          </TornStickerButton>
+          </TactileButton>
         </div>
 
         {/* Mobile / Tablet serrated torn-sticker trigger (< 1024px) */}
-        <TornStickerButton
+        <TactileButton
+          variant="torn-sticker"
           buttonRef={toggleButtonRef}
           serration="bottom"
           size="sm"
@@ -115,7 +117,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
           ) : (
             <span>{BRAND.mobileMenuLabel}</span>
           )}
-        </TornStickerButton>
+        </TactileButton>
       </nav>
 
       {/* Mobile / Tablet drawer (< 1024px) */}
