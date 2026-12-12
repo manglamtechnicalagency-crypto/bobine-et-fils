@@ -1,5 +1,12 @@
-import type { ComponentType, ReactNode, RefObject } from "react";
-import type { NavLinkItem, SkuId, SkuItem } from "./brand";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ComponentType,
+  ReactNode,
+  Ref,
+  RefObject,
+} from "react";
+import type { NavLinkItem, SkuId, SkuItem, TactileSoundKind } from "./brand";
 
 export interface PreloaderCurtainProps {
   onComplete?: () => void;
@@ -79,3 +86,45 @@ export interface NavbarProps {
 export interface StockistDrawerProviderProps {
   children: ReactNode;
 }
+
+export type BrandStickerLogoSize = "xs" | "sm" | "md" | "lg";
+
+export interface BrandStickerLogoProps {
+  size?: BrandStickerLogoSize;
+  decorative?: boolean;
+  className?: string;
+}
+
+export interface MaskingTapeStripProps {
+  rotationDeg?: number;
+  orientation?: "horizontal" | "vertical";
+  className?: string;
+}
+
+export type TornStickerSerration = "sides" | "bottom";
+export type TornStickerSize = "sm" | "md" | "lg";
+
+export interface SharedTornStickerProps {
+  children: ReactNode;
+  serration?: TornStickerSerration;
+  tiltDeg?: number;
+  soundKind?: TactileSoundKind;
+  size?: TornStickerSize;
+  className?: string;
+}
+
+export type TornStickerAsButtonProps = SharedTornStickerProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof SharedTornStickerProps> & {
+    href?: undefined;
+    buttonRef?: Ref<HTMLButtonElement>;
+  };
+
+export type TornStickerAsAnchorProps = SharedTornStickerProps &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof SharedTornStickerProps> & {
+    href: string;
+    anchorRef?: Ref<HTMLAnchorElement>;
+  };
+
+export type TornStickerButtonProps =
+  | TornStickerAsButtonProps
+  | TornStickerAsAnchorProps;

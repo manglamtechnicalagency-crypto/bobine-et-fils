@@ -4,9 +4,19 @@ import { Mail, MapPin } from "lucide-react";
 import { CLOSING_BANNER, PALETTE, SKUS, TRADE_CONTACT } from "@/config/brand";
 import { CurveDivider } from "@/components/layout/CurveDivider";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
-import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
+import { MaskingTapeStrip } from "@/components/ui/MaskingTapeStrip";
 import { StickerBadge } from "@/components/ui/StickerBadge";
 import { TactileButton } from "@/components/ui/TactileButton";
+import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
+import { TornStickerButton } from "@/components/ui/TornStickerButton";
+
+const ROLL_TILTS = [
+  "-rotate-3 -translate-y-1",
+  "rotate-3 translate-y-1",
+  "-rotate-2 -translate-y-0.5",
+  "rotate-2 translate-y-1",
+  "-rotate-3",
+] as const;
 
 export function ClosingBannerSection() {
   const { openDrawer } = useStockistDrawer();
@@ -19,7 +29,7 @@ export function ClosingBannerSection() {
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative grid grid-cols-1 items-stretch gap-6 md:grid-cols-12 md:gap-5">
-          {/* Left Squircle Visual Collage Card */}
+          {/* Left Squircle Visual Collage Card — all 5 TapeRollGraphic rolls */}
           <div
             style={{
               backgroundColor: PALETTE.inkCream,
@@ -45,19 +55,20 @@ export function ClosingBannerSection() {
                 {CLOSING_BANNER.visualTitle}
               </h3>
 
-              {/* 4 Colorful SKU Tape Rolls Collage */}
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 place-items-center">
+              {/* 5 Colorful SKU Tape Rolls Editorial Collage (non-overlapping with title/caption) */}
+              <div className="mt-7 mb-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 {SKUS.map((sku, index) => (
                   <div
                     key={sku.id}
                     className={`flex flex-col items-center ${
-                      index % 2 === 0 ? "-rotate-3" : "rotate-3"
+                      ROLL_TILTS[index] ?? ""
                     }`}
                   >
-                    <SkuRollGraphic
+                    <TapeRollGraphic
                       sku={sku}
-                      size={92}
-                      className="h-20 w-20 sm:h-24 sm:w-24"
+                      size="sm"
+                      backdropTone={PALETTE.inkCream}
+                      className="h-[72px] w-[72px] sm:h-20 sm:w-20"
                     />
                   </div>
                 ))}
@@ -83,16 +94,16 @@ export function ClosingBannerSection() {
             </div>
           </div>
 
-          {/* Vertical Translucent Masking-Tape Bridge across Center Seam (>= 768px only) */}
+          {/* Center Seam Bridge: Vertical translucent MaskingTapeStrip on md:+ only */}
           <div
             aria-hidden="true"
             className="pointer-events-none hidden md:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30"
           >
-            <div className="tape-strip-translucent h-36 w-12 -rotate-2 rounded-[3px] flex flex-col items-center justify-around py-3">
-              <span className="h-1 w-6 rounded-full bg-[#241612]/20" />
-              <span className="h-1 w-6 rounded-full bg-[#241612]/20" />
-              <span className="h-1 w-6 rounded-full bg-[#241612]/20" />
-            </div>
+            <MaskingTapeStrip
+              orientation="vertical"
+              rotationDeg={-2}
+              className="h-36 w-9 [&>span]:h-full [&>span]:w-full"
+            />
           </div>
 
           {/* Right Squircle Solid Plum Conversion Card */}
@@ -111,8 +122,8 @@ export function ClosingBannerSection() {
                 {CLOSING_BANNER.eyebrow}
               </p>
               <h2
-                className="mt-3 font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.94] tracking-tight"
-                style={{ color: PALETTE.inkCream }}
+                className="mt-3 font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.94] tracking-tight type-extruded"
+                style={{ color: "#FFFFFF" }}
               >
                 {CLOSING_BANNER.headline}
               </h2>
@@ -125,8 +136,7 @@ export function ClosingBannerSection() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <TactileButton
-                variant="yellow"
+              <TornStickerButton
                 size="lg"
                 soundKind="peel"
                 aria-haspopup="dialog"
@@ -138,10 +148,10 @@ export function ClosingBannerSection() {
                   focusable="false"
                 />
                 <span>{CLOSING_BANNER.ctaLabel}</span>
-              </TactileButton>
+              </TornStickerButton>
 
               <TactileButton
-                variant="cream"
+                variant="yellow"
                 size="md"
                 soundKind="tap"
                 aria-haspopup="dialog"

@@ -1,5 +1,10 @@
-export type SkuId = "adhesif-colis" | "ruban-peintre" | "double-face" | "ruban-toile";
-export type SkuKey = "parcel" | "painter" | "doubleSided" | "gaffer";
+export type SkuId =
+  | "adhesif-colis"
+  | "ruban-peintre"
+  | "double-face"
+  | "ruban-toile"
+  | "ruban-bureau";
+export type SkuKey = "parcel" | "painter" | "doubleSided" | "gaffer" | "desk";
 export type UseCaseId = "creer" | "reparer" | "proteger" | "monter";
 export type StockistCity = "All" | "Paris" | "Lyon" | "Nantes" | "Bordeaux";
 export type StockistCityName = Exclude<StockistCity, "All">;
@@ -26,9 +31,11 @@ export interface SkuItem {
   subtitle: string;       // e.g. "THE CREATIVE"
   category: string;       // e.g. "Clean-Edge Masking & Craft"
   accentColor: string;    // Tape rim color
-  coreColor: string;      // Cardboard core color (#C69C6D)
+  coreColor: string;      // Cardboard core color (#D4A373)
+  coreSpec: string;       // Wound-roll core & spec stamp (e.g. "48MM • 66M")
   spotlightBg: string;    // Dynamic Spotlight section background
   spotlightInk: string;   // WCAG AA >= 4.5:1 text color on spotlightBg
+  displayColor?: string;  // Optional large display title color in Spotlight
   badgeInk: string;       // WCAG AA >= 4.5:1 text color on accentColor
   rimText: string;        // Text printed around 3D / SVG tape rim
   specs: {

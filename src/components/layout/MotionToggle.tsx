@@ -28,9 +28,9 @@ export function MotionToggle() {
         className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold tracking-wide text-[#FFF7F0] transition-colors hover:bg-[#3B122B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131]"
       >
         {motionActive ? (
-          <Sparkles className="h-3.5 w-3.5 text-[#F7D131]" aria-hidden="true" />
+          <Sparkles className="h-3.5 w-3.5 text-[#F7D131]" aria-hidden="true" focusable="false" />
         ) : (
-          <Pause className="h-3.5 w-3.5 text-[#F8C8DC]" aria-hidden="true" />
+          <Pause className="h-3.5 w-3.5 text-[#F8C8DC]" aria-hidden="true" focusable="false" />
         )}
         <span>
           {motionActive
@@ -52,9 +52,9 @@ export function MotionToggle() {
         className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold tracking-wide text-[#FFF7F0] transition-colors hover:bg-[#3B122B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131]"
       >
         {soundEnabled ? (
-          <Volume2 className="h-3.5 w-3.5 text-[#B8E92D]" aria-hidden="true" />
+          <Volume2 className="h-3.5 w-3.5 text-[#B8E92D]" aria-hidden="true" focusable="false" />
         ) : (
-          <VolumeX className="h-3.5 w-3.5 text-[#FFF7F0]/75" aria-hidden="true" />
+          <VolumeX className="h-3.5 w-3.5 text-[#FFF7F0]/75" aria-hidden="true" focusable="false" />
         )}
         <span>
           {soundEnabled

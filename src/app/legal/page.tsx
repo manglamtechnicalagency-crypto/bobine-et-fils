@@ -26,7 +26,7 @@ export default function LegalPage() {
             href="/"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[#241612] bg-[#FFF7F0] px-5 py-2 font-body text-sm font-extrabold text-[#241612] shadow-[3px_4px_0_#241612] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B122B]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" focusable="false" />
             <span>Back to home</span>
           </Link>
         </div>
@@ -124,7 +124,7 @@ export default function LegalPage() {
               </h2>
               <p className="mt-2 font-body text-sm sm:text-base leading-relaxed text-[#241612]">
                 All wordmarks (<strong>BOBINE &amp; FILS</strong>), product titles
-                (Parcel Tape, Painter&apos;s Tape, Double-Sided, Cloth Gaffer), tactile
+                (Parcel Tape, Painter&apos;s Tape, Double-Sided, Cloth Gaffer, Desk Tape), tactile
                 illustrations, 3D geometries, typography pairings, and editorial copy
                 published on this site are the exclusive property of Bobine &amp; Fils.
                 Any reproduction or commercial reuse without prior written consent is

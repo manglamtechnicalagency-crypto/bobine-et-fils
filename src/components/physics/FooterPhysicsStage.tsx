@@ -2,17 +2,26 @@
 
 import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
-import { FOOTER, PALETTE, SKUS } from "@/config/brand";
+import { FOOTER, FOOTER_PHYSICS_SKUS } from "@/config/brand";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
+import { FooterPhysicsFallback } from "@/components/ui/FooterPhysicsFallback";
+import { drawTapeRollSprite } from "@/components/ui/TapeRollGraphic";
 import type { SkuItem } from "@/types/brand";
 import type { FooterPhysicsStageProps } from "@/types/components";
 
 const STAGE_HEIGHT = 220;
 const WALL_THICKNESS = 60;
+const SPRITE_PAD = 10;
+
+interface RollSprite {
+  canvas: HTMLCanvasElement;
+  logicalSize: number;
+}
 
 interface RollMeta {
   sku: SkuItem;
   radius: number;
+  sprite: RollSprite | null;
 }
 
 interface MouseWithHandlers extends Matter.Mouse {
@@ -23,9 +32,35 @@ interface MouseWithHandlers extends Matter.Mouse {
 }
 
 function getRollRadius(stageWidth: number, index: number): number {
-  const base = stageWidth < 480 ? 30 : 38;
+  const base = stageWidth < 480 ? 32 : 42;
   const variance = index % 2 === 0 ? 3 : -2;
   return base + variance;
+}
+
+function createHighDpiRollSprite(
+  sku: SkuItem,
+  radius: number,
+  dpr: number
+): RollSprite | null {
+  if (typeof document === "undefined") return null;
+  const logicalSize = radius * 2 + SPRITE_PAD * 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(logicalSize * dpr);
+  canvas.height = Math.ceil(logicalSize * dpr);
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.setTransform(
+    dpr,
+    0,
+    0,
+    dpr,
+    (logicalSize * dpr) / 2,
+    (logicalSize * dpr) / 2
+  );
+  drawTapeRollSprite(ctx, sku, radius);
+  return { canvas, logicalSize };
 }
 
 function drawTapeRoll(
@@ -34,83 +69,23 @@ function drawTapeRoll(
   meta: RollMeta
 ): void {
   const { x, y } = body.position;
-  const { radius, sku } = meta;
-  const coreRadius = radius * 0.46;
-  const holeRadius = radius * 0.25;
 
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(body.angle);
 
-  // Tactile ink drop shadow (rotated lightly in local space via offset)
-  ctx.beginPath();
-  ctx.arc(2.5, 3.5, radius, 0, Math.PI * 2);
-  ctx.fillStyle = PALETTE.inkKraft;
-  ctx.fill();
-
-  // Outer colored tape body
-  ctx.beginPath();
-  ctx.arc(0, 0, radius, 0, Math.PI * 2);
-  ctx.fillStyle = sku.accentColor;
-  ctx.fill();
-  ctx.lineWidth = 2.2;
-  ctx.strokeStyle = PALETTE.inkKraft;
-  ctx.stroke();
-
-  // Subtle concentric paper groove
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.76, 0, Math.PI * 2);
-  ctx.lineWidth = 1.2;
-  ctx.strokeStyle = "rgba(36, 22, 18, 0.22)";
-  ctx.stroke();
-
-  // Inner cardboard core
-  ctx.beginPath();
-  ctx.arc(0, 0, coreRadius, 0, Math.PI * 2);
-  ctx.fillStyle = sku.coreColor;
-  ctx.fill();
-  ctx.lineWidth = 1.8;
-  ctx.strokeStyle = PALETTE.inkKraft;
-  ctx.stroke();
-
-  // Hollow center revealing plum stage
-  ctx.beginPath();
-  ctx.arc(0, 0, holeRadius, 0, Math.PI * 2);
-  ctx.fillStyle = PALETTE.bgPlum;
-  ctx.fill();
-  ctx.lineWidth = 1.5;
-  ctx.strokeStyle = PALETTE.inkKraft;
-  ctx.stroke();
-
-  // Small adhesive tape end notch
-  ctx.beginPath();
-  ctx.moveTo(radius * 0.68, -radius * 0.45);
-  ctx.lineTo(radius * 0.96, -radius * 0.28);
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = PALETTE.inkKraft;
-  ctx.stroke();
-
-  // Rotated SKU label tag at bottom rim of roll
-  const tagText = sku.tabLabel.toUpperCase();
-  ctx.font = `800 ${radius < 34 ? 8 : 9}px sans-serif`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  const metrics = ctx.measureText(tagText);
-  const pillW = Math.min(radius * 1.9, metrics.width + 10);
-  const pillH = radius < 34 ? 13 : 15;
-  const pillY = radius * 0.64;
-
-  ctx.beginPath();
-  ctx.roundRect(-pillW / 2, pillY - pillH / 2, pillW, pillH, 4);
-  ctx.fillStyle = PALETTE.inkCream;
-  ctx.fill();
-  ctx.lineWidth = 1.4;
-  ctx.strokeStyle = PALETTE.inkKraft;
-  ctx.stroke();
-
-  ctx.fillStyle = PALETTE.inkKraft;
-  ctx.fillText(tagText, 0, pillY + 0.5, pillW - 6);
+  if (meta.sprite) {
+    const half = meta.sprite.logicalSize / 2;
+    ctx.drawImage(
+      meta.sprite.canvas,
+      -half,
+      -half,
+      meta.sprite.logicalSize,
+      meta.sprite.logicalSize
+    );
+  } else {
+    drawTapeRollSprite(ctx, meta.sku, meta.radius);
+  }
 
   ctx.restore();
 }
@@ -122,7 +97,7 @@ export function FooterPhysicsStage({
 }: FooterPhysicsStageProps) {
   const { reducedMotion, preferencesHydrated, playTactileSound } =
     useMotionPreferences();
-  const items = skus && skus.length > 0 ? skus : SKUS;
+  const items = skus && skus.length > 0 ? skus : FOOTER_PHYSICS_SKUS;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -245,7 +220,11 @@ export function FooterPhysicsStage({
         angle: (idx - 1.5) * 0.22,
         label: sku.id,
       });
-      bodyMetaMap.set(body.id, { sku, radius });
+      bodyMetaMap.set(body.id, {
+        sku,
+        radius,
+        sprite: createHighDpiRollSprite(sku, radius, dpr),
+      });
       return body;
     });
 
@@ -446,9 +425,19 @@ export function FooterPhysicsStage({
       const nextWidth = Math.max(Math.round(entry.contentRect.width), 300);
       if (Math.abs(nextWidth - stageWidth) < 2) return;
 
+      const prevDpr = dpr;
       stageWidth = nextWidth;
       syncCanvasSize(stageWidth);
       mouse.pixelRatio = dpr;
+
+      if (dpr !== prevDpr) {
+        for (const body of rollBodies) {
+          const meta = bodyMetaMap.get(body.id);
+          if (meta) {
+            meta.sprite = createHighDpiRollSprite(meta.sku, meta.radius, dpr);
+          }
+        }
+      }
 
       Matter.Composite.remove(engine.world, walls);
       walls = makeWalls(stageWidth);
@@ -513,66 +502,11 @@ export function FooterPhysicsStage({
         style={{ touchAction: "pan-y" }}
         className={
           className
-            ? `relative h-[220px] w-full overflow-hidden flex items-center justify-center gap-3 sm:gap-6 px-4 ${className}`
-            : "relative h-[220px] w-full overflow-hidden flex items-center justify-center gap-3 sm:gap-6 px-4"
+            ? `relative h-[220px] w-full overflow-hidden ${className}`
+            : "relative h-[220px] w-full overflow-hidden"
         }
       >
-        {items.map((sku, idx) => (
-          <button
-            key={sku.id}
-            type="button"
-            onClick={() => {
-              playTactileSound("pop");
-              onSelectSku?.(sku.id);
-            }}
-            aria-label={`Explore ${sku.tabLabel}`}
-            style={{
-              transform: `rotate(${(idx % 2 === 0 ? -1 : 1) * (4 + idx * 2)}deg)`,
-            }}
-            className="group relative flex flex-col items-center rounded-full p-1 transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7D131]"
-          >
-            <svg
-              viewBox="0 0 88 88"
-              aria-hidden="true"
-              focusable="false"
-              className="h-16 w-16 sm:h-20 sm:w-20 drop-shadow-[2px_3px_0_#241612]"
-            >
-              <circle
-                cx="44"
-                cy="44"
-                r="38"
-                fill={sku.accentColor}
-                stroke={PALETTE.inkKraft}
-                strokeWidth="3"
-              />
-              <circle
-                cx="44"
-                cy="44"
-                r="17"
-                fill={sku.coreColor}
-                stroke={PALETTE.inkKraft}
-                strokeWidth="2.5"
-              />
-              <circle
-                cx="44"
-                cy="44"
-                r="9.5"
-                fill={PALETTE.bgPlum}
-                stroke={PALETTE.inkKraft}
-                strokeWidth="2"
-              />
-            </svg>
-            <span
-              style={{
-                backgroundColor: PALETTE.inkCream,
-                color: PALETTE.inkKraft,
-              }}
-              className="mt-1.5 rounded-full border-2 border-[#241612] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide"
-            >
-              {sku.tabLabel}
-            </span>
-          </button>
-        ))}
+        <FooterPhysicsFallback skus={items} onSelectSku={onSelectSku} />
       </div>
     );
   }

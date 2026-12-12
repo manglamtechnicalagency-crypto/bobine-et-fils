@@ -1,16 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { FOOTER, PALETTE } from "@/config/brand";
+import { Instagram, Mail, MapPin } from "lucide-react";
+import { FOOTER, PALETTE, TRADE_CONTACT } from "@/config/brand";
 import type { FooterLinkItem } from "@/types/brand";
 import type { FooterSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
 import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { CurveDivider } from "@/components/layout/CurveDivider";
+import { BrandStickerLogo } from "@/components/ui/BrandStickerLogo";
 import { FooterPhysicsFallback } from "@/components/ui/FooterPhysicsFallback";
 
 const FOOTER_ITEM_CLASS =
   "cursor-pointer rounded text-left font-body text-sm font-medium text-[#FFF7F0] underline-offset-4 transition-colors hover:text-[#F7D131] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131]";
+
+const FOOTER_ACTION_CIRCLE_CLASS =
+  "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-[#241612] shadow-[2px_3px_0_#24101E] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131]";
 
 export function FooterSection({
   onSelectSku,
@@ -108,7 +113,7 @@ export function FooterSection({
   return (
     <footer
       id={FOOTER.id}
-      className="relative overflow-x-clip"
+      className="relative overflow-x-clip paper-grain"
       style={{ backgroundColor: PALETTE.bgPlum, color: PALETTE.inkCream }}
     >
       <CurveDivider
@@ -117,7 +122,7 @@ export function FooterSection({
         variant="valley"
       />
 
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
         {/* Top Tagline */}
         <p
           className="font-body text-sm sm:text-base font-semibold"
@@ -145,20 +150,84 @@ export function FooterSection({
           ))}
         </div>
 
-        {/* Oversized Wordmark cleanly separated ABOVE physics stage */}
-        <div className="mt-14 text-center select-none">
-          <p
-            className="font-display uppercase text-[clamp(3rem,11vw,8.25rem)] leading-[0.88] tracking-tight"
-            style={{ color: PALETTE.inkCream }}
+        {/* Centered Stacked Brand Wordmark + Social/Contact Actions cleanly separated ABOVE physics stage */}
+        <div className="mt-14 flex flex-col items-center text-center">
+          <div className="flex flex-col items-center select-none">
+            <span className="sr-only">{FOOTER.wordmarkTop} — </span>
+            <BrandStickerLogo
+              size="lg"
+              decorative
+              className="-rotate-2 origin-center"
+            />
+            <p
+              className="mt-3 font-display uppercase text-[clamp(3rem,10vw,7.5rem)] leading-[0.9] tracking-tight type-extruded rotate-[1.2deg]"
+              style={{ color: "#FFFFFF" }}
+            >
+              {FOOTER.wordmarkBottom}
+            </p>
+          </div>
+
+          <div
+            className="mt-7 flex flex-wrap items-center justify-center gap-4"
+            aria-label="Quick contact and stockist actions"
           >
-            {FOOTER.wordmarkTop}
-          </p>
-          <p
-            className="mt-1 font-display uppercase text-[clamp(1.75rem,4.5vw,3.5rem)] leading-none tracking-wide"
-            style={{ color: PALETTE.accentYellow }}
-          >
-            {FOOTER.wordmarkBottom}
-          </p>
+            <button
+              type="button"
+              aria-label="Find a stockist"
+              aria-haspopup="dialog"
+              onClick={() => {
+                playTactileSound("tap");
+                openDrawer("All");
+              }}
+              style={{
+                backgroundColor: PALETTE.bgPink,
+                color: PALETTE.inkKraft,
+              }}
+              className={FOOTER_ACTION_CIRCLE_CLASS}
+            >
+              <MapPin
+                className="h-5 w-5"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </button>
+
+            <a
+              href={`mailto:${TRADE_CONTACT.email}`}
+              aria-label={`Email ${TRADE_CONTACT.email}`}
+              onClick={() => playTactileSound("tap")}
+              style={{
+                backgroundColor: PALETTE.bgPink,
+                color: PALETTE.inkKraft,
+              }}
+              className={FOOTER_ACTION_CIRCLE_CLASS}
+            >
+              <Mail
+                className="h-5 w-5"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </a>
+
+            <a
+              href="https://instagram.com/bobineetfils"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @bobineetfils (opens in new tab)"
+              onClick={() => playTactileSound("tap")}
+              style={{
+                backgroundColor: PALETTE.bgPink,
+                color: PALETTE.inkKraft,
+              }}
+              className={FOOTER_ACTION_CIRCLE_CLASS}
+            >
+              <Instagram
+                className="h-5 w-5"
+                aria-hidden="true"
+                focusable="false"
+              />
+            </a>
+          </div>
         </div>
 
         {/* Dedicated Physics Stage Strip (zero overlap with wordmark or legal bar) */}

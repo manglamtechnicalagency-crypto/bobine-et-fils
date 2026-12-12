@@ -11,28 +11,34 @@ import type {
 } from "@/types/brand";
 
 export const PALETTE = {
-  bgPink: "#F8C8DC",
-  bgPlum: "#3B122B",
-  bgOrange: "#F4602A",
-  bgKraft: "#C69C6D",
-  inkKraft: "#241612",
+  bgPink: "#F58EC9",
+  bgPlum: "#681856",
+  bgPlumDeep: "#4A0F3D",
+  bgOrange: "#F5731B",
+  bgKraft: "#D4A373",
+  inkKraft: "#24101E",
   inkCream: "#FFF7F0",
-  tapeCream: "#F3E7C9",
-  accentLime: "#B8E92D",
-  accentYellow: "#F7D131",
-  accentCyan: "#34C6F4",
-  accentCoral: "#F24C4C",
-  accentCobalt: "#2952E3",
+  stickyYellow: "#F6DF34",
+  displayYellow: "#E8ED28",
+  tapeTranslucent: "rgba(255, 249, 208, 0.72)",
+  tapeCream: "#FFF9D0",
+  accentLime: "#C9E928",
+  accentYellow: "#F6D32A",
+  accentCyan: "#48C2F4",
+  accentCobalt: "#5A82F2",
+  accentTangerine: "#F47829",
+  stickerTangerine: "#F58220",
+  accentCoral: "#F47829",
 } as const;
 
 export const PRELOADER_BANDS: readonly string[] = [
-  "#F4602A",
-  "#F7D131",
-  "#B8E92D",
-  "#34C6F4",
-  "#2952E3",
-  "#F8C8DC",
-  "#3B122B",
+  "#F58EC9",
+  "#F27B50",
+  "#F5731B",
+  "#F6B824",
+  "#C9E928",
+  "#48C2F4",
+  "#681856",
 ] as const;
 
 export const BRAND = {
@@ -72,10 +78,11 @@ export const SKU_RECORD: Record<SkuKey, SkuItem> = {
     category: "Packaging & Heavy Hold",
     accentColor: PALETTE.accentLime,
     coreColor: PALETTE.bgKraft,
+    coreSpec: "48MM • 66M",
     spotlightBg: "#1B5E3A",
     spotlightInk: PALETTE.inkCream,
     badgeInk: PALETTE.inkKraft,
-    rimText: "PARCEL TAPE • BOBINE & FILS •",
+    rimText: "PARCEL TAPE • ADHÉSIF COLIS • BOBINE & FILS •",
     specs: {
       width: "48 mm",
       length: "66 m",
@@ -110,8 +117,10 @@ export const SKU_RECORD: Record<SkuKey, SkuItem> = {
     category: "Clean-Edge Masking & Craft",
     accentColor: PALETTE.accentYellow,
     coreColor: PALETTE.bgKraft,
+    coreSpec: "38MM • WASHI",
     spotlightBg: PALETTE.bgOrange,
     spotlightInk: PALETTE.inkKraft,
+    displayColor: PALETTE.displayYellow,
     badgeInk: PALETTE.inkKraft,
     rimText: "PAINTER'S TAPE • BOBINE & FILS •",
     specs: {
@@ -148,7 +157,8 @@ export const SKU_RECORD: Record<SkuKey, SkuItem> = {
     category: "Invisible Mounting",
     accentColor: PALETTE.accentCyan,
     coreColor: PALETTE.bgKraft,
-    spotlightBg: PALETTE.accentCobalt,
+    coreSpec: "19MM • 25M",
+    spotlightBg: "#2146B5",
     spotlightInk: PALETTE.inkCream,
     badgeInk: PALETTE.inkKraft,
     rimText: "DOUBLE-SIDED • BOBINE & FILS •",
@@ -184,9 +194,10 @@ export const SKU_RECORD: Record<SkuKey, SkuItem> = {
     tabLabel: "Cloth Gaffer",
     subtitle: "THE HEAVYWEIGHT",
     category: "High-Tensile Repair",
-    accentColor: PALETTE.accentCoral,
+    accentColor: PALETTE.accentCobalt,
     coreColor: PALETTE.bgKraft,
-    spotlightBg: "#8C1D35",
+    coreSpec: "50MM • CLOTH",
+    spotlightBg: "#273A8C",
     spotlightInk: PALETTE.inkCream,
     badgeInk: PALETTE.inkKraft,
     rimText: "CLOTH GAFFER • BOBINE & FILS •",
@@ -216,6 +227,46 @@ export const SKU_RECORD: Record<SkuKey, SkuItem> = {
       },
     ],
   },
+  desk: {
+    id: "ruban-bureau",
+    name: "DESK TAPE",
+    tabLabel: "Desk Tape",
+    subtitle: "THE EVERYDAY",
+    category: "Studio & Desk Essential",
+    accentColor: PALETTE.accentTangerine,
+    coreColor: PALETTE.bgKraft,
+    coreSpec: "19MM • 33M",
+    spotlightBg: PALETTE.bgPlum,
+    spotlightInk: PALETTE.inkCream,
+    displayColor: PALETTE.displayYellow,
+    badgeInk: PALETTE.inkKraft,
+    rimText: "DESK TAPE • BOBINE & FILS •",
+    specs: {
+      width: "19 mm",
+      length: "33 m",
+      adhesion: "Crisp instant tack (22 N/cm)",
+      finish: "Matte writable cellulose film",
+    },
+    description:
+      "Crystal-matte everyday film engineered for layout mockups, archival notes, and gift wrapping. Unwinds smoothly and disappears on paper without yellowing.",
+    ctaLabel: "DISCOVER",
+    cards: [
+      {
+        id: "bureau-card-1",
+        title: "MATTE & WRITABLE",
+        caption: "Vanishes on cotton bond and takes ink or pencil markings cleanly.",
+        tiltDeg: -3.5,
+        variant: "photo",
+      },
+      {
+        id: "bureau-card-2",
+        title: "CLEAN TEAR",
+        caption: "Pairs with weighted desktop dispensers for rapid studio prep.",
+        tiltDeg: 3.5,
+        variant: "tip",
+      },
+    ],
+  },
 };
 
 export const SKUS: readonly SkuItem[] = [
@@ -223,6 +274,14 @@ export const SKUS: readonly SkuItem[] = [
   SKU_RECORD.painter,
   SKU_RECORD.doubleSided,
   SKU_RECORD.gaffer,
+  SKU_RECORD.desk,
+] as const;
+
+export const FOOTER_PHYSICS_SKUS = [
+  SKU_RECORD.gaffer,
+  SKU_RECORD.doubleSided,
+  SKU_RECORD.desk,
+  SKU_RECORD.painter,
 ] as const;
 
 export const STOCKISTS: readonly StockistItem[] = [
@@ -236,7 +295,7 @@ export const STOCKISTS: readonly StockistItem[] = [
     hours: "Tue–Sat 10:00–19:00",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=42+rue+de+Bretagne+75003+Paris",
-    skusCarried: ["parcel", "painter", "doubleSided", "gaffer"],
+    skusCarried: ["parcel", "painter", "doubleSided", "gaffer", "desk"],
     specialty: "Full range & studio editions",
   },
   {
@@ -262,8 +321,8 @@ export const STOCKISTS: readonly StockistItem[] = [
     hours: "Tue–Sat 10:00–18:30",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=9+rue+Crebillon+44000+Nantes",
-    skusCarried: ["painter", "doubleSided"],
-    specialty: "Painter's Tape & Double-Sided",
+    skusCarried: ["painter", "doubleSided", "desk"],
+    specialty: "Painter's Tape, Double-Sided & Desk Tape",
   },
   {
     id: "bordeaux-chartrons",
@@ -275,7 +334,7 @@ export const STOCKISTS: readonly StockistItem[] = [
     hours: "Tue–Sat 09:30–18:30",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=74+rue+Notre-Dame+33000+Bordeaux",
-    skusCarried: ["parcel", "painter", "doubleSided", "gaffer"],
+    skusCarried: ["parcel", "painter", "doubleSided", "gaffer", "desk"],
     specialty: "Discovery boxes & pro restocks",
   },
 ] as const;
@@ -335,7 +394,7 @@ export const DESK_COLLAGE = {
   },
   giftBox: {
     title: "DISCOVERY BOX",
-    caption: "All 4 essentials together",
+    caption: "All 5 essentials together",
   },
 } as const;
 
@@ -369,7 +428,7 @@ export const USE_CASES = {
         "Save a worn book spine, tape down floor cable runs, or reinforce a toolbox handle with woven cloth that won't snap lengthwise.",
       cardTitle: "EXPRESS RESCUE",
       cardCaption: "Tears clean by hand; resists water and heavy abrasion.",
-      accentColor: PALETTE.accentCoral,
+      accentColor: PALETTE.accentCobalt,
     },
     {
       id: "proteger",
@@ -423,11 +482,11 @@ export const CLOSING_BANNER = {
   id: "retailers",
   eyebrow: "FLAGSHIP STOCKISTS (FRANCE) & TRADE ORDERS",
   headline: "MAKE SURE IT STICKS!",
-  copy: "Explore our Flagship Stockists (France) & Trade Orders network — independent stationers, fine-art suppliers, and neighborhood hardware shops carrying our four signature rolls.",
+  copy: "Explore our Flagship Stockists (France) & Trade Orders network — independent stationers, fine-art suppliers, and neighborhood hardware shops carrying our five signature rolls.",
   ctaLabel: "Where to buy",
   ctaCloseLabel: "Hide stockists",
   visualBadge: "CRAFTED WITH CARE",
-  visualTitle: "4 ROLLS, ZERO COMPROMISE",
+  visualTitle: "5 ROLLS, ZERO COMPROMISE",
   visualCaption: "76 mm recycled cardboard core • High-tenacity adhesive • Workshop ready",
   stockists: STOCKISTS,
 } as const;
@@ -439,7 +498,7 @@ export const FOOTER = {
   tagline: "Character-driven adhesive makers since 1984.",
   physicsHint: "Grab and toss the rolls below",
   physicsStageAriaLabel:
-    "Interactive playground of the four Bobine & Fils rolls — click or drag a roll",
+    "Interactive playground of the Bobine & Fils rolls — click or drag a roll",
   columns: [
     {
       title: "Range",
@@ -448,6 +507,7 @@ export const FOOTER = {
         { label: SKU_RECORD.painter.tabLabel, skuId: SKU_RECORD.painter.id },
         { label: SKU_RECORD.doubleSided.tabLabel, skuId: SKU_RECORD.doubleSided.id },
         { label: SKU_RECORD.gaffer.tabLabel, skuId: SKU_RECORD.gaffer.id },
+        { label: SKU_RECORD.desk.tabLabel, skuId: SKU_RECORD.desk.id },
       ],
     },
     {

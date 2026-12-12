@@ -26,7 +26,7 @@ export default function AccessibilityPage() {
             href="/"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[#241612] bg-[#FFF7F0] px-5 py-2 font-body text-sm font-extrabold text-[#241612] shadow-[3px_4px_0_#241612] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B122B]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" focusable="false" />
             <span>Back to home</span>
           </Link>
         </div>
@@ -129,7 +129,7 @@ export default function AccessibilityPage() {
                   <kbd className="rounded border border-[#241612] bg-[#F3E7C9] px-1.5 py-0.5 text-xs font-bold">
                     End
                   </kbd>{" "}
-                  to switch between the four tape rolls.
+                  to switch between the five tape rolls.
                 </li>
                 <li>
                   <strong>Modals &amp; mobile menu:</strong> Drawers and dialogs trap

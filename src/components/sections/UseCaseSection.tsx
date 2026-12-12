@@ -6,10 +6,10 @@ import { PALETTE, SKUS, USE_CASES } from "@/config/brand";
 import type { UseCaseId } from "@/types/brand";
 import type { UseCaseSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
-import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
+import { MaskingTapeStrip } from "@/components/ui/MaskingTapeStrip";
 import { StickerBadge } from "@/components/ui/StickerBadge";
-import { TapedCard } from "@/components/ui/TapedCard";
 import { TactileButton } from "@/components/ui/TactileButton";
+import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
 
 export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
   const [activeId, setActiveId] = useState<UseCaseId | null>(
@@ -32,7 +32,7 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
             {USE_CASES.eyebrow}
           </p>
           <h2
-            className="mt-2 font-display uppercase text-4xl sm:text-6xl lg:text-7xl leading-[0.94] tracking-tight"
+            className="mt-2 font-display uppercase text-4xl sm:text-6xl lg:text-7xl leading-[0.94] tracking-tight type-extruded"
             style={{ color: PALETTE.bgPlum }}
           >
             {USE_CASES.heading}
@@ -46,7 +46,7 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
         </div>
 
         {/* Interactive 4-Panel Accessible Accordion — Full SSR HTML, Zero Scroll-Jacking */}
-        <div className="mt-10 flex flex-col gap-4">
+        <div className="mt-10 flex flex-col gap-5">
           {USE_CASES.items.map((item) => {
             const isExpanded = item.id === activeId;
             const sku =
@@ -59,7 +59,7 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                   backgroundColor: PALETTE.inkCream,
                   color: PALETTE.inkKraft,
                 }}
-                className="rounded-[2rem] border-2 border-[#241612] p-5 sm:p-6 shadow-[5px_6px_0_#241612]"
+                className="rounded-[2rem] border-2 border-[#241612] p-5 sm:p-7 shadow-[5px_6px_0_#241612]"
               >
                 <button
                   id={`usecase-trigger-${item.id}`}
@@ -72,7 +72,7 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                   }}
                   className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B122B]"
                 >
-                  <span className="flex flex-wrap items-center gap-3">
+                  <span className="flex flex-wrap items-center gap-3 sm:gap-4">
                     <StickerBadge
                       bgColor={item.accentColor}
                       textColor={PALETTE.inkKraft}
@@ -82,25 +82,32 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                     >
                       {item.number}
                     </StickerBadge>
+
                     <span
-                      className="font-display uppercase text-2xl sm:text-3xl tracking-tight"
+                      className="font-display uppercase text-3xl sm:text-5xl lg:text-6xl leading-[0.94] tracking-tight type-extruded"
                       style={{ color: PALETTE.bgPlum }}
                     >
                       {item.title}
                     </span>
-                    <span className="hidden sm:inline-block rounded-full border border-[#241612]/30 bg-[#F3E7C9] px-3 py-0.5 font-body text-xs font-extrabold text-[#241612]">
-                      {item.skuLabel}
+
+                    <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#241612]/30 bg-[#F3E7C9] px-3 py-1 font-body text-xs font-extrabold text-[#24101E]">
+                      <TapeRollGraphic
+                        sku={sku}
+                        size="sm"
+                        className="h-6 w-6"
+                      />
+                      <span>{item.skuLabel}</span>
                     </span>
                   </span>
 
                   <span
                     aria-hidden="true"
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#241612] bg-[#F3E7C9] transition-transform duration-200 ${
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#241612] bg-[#F3E7C9] transition-transform duration-200 ${
                       isExpanded ? "rotate-180" : "rotate-0"
                     }`}
                   >
                     <ChevronDown
-                      className="h-4 w-4 text-[#241612]"
+                      className="h-4 w-4 text-[#24101E]"
                       aria-hidden="true"
                       focusable="false"
                     />
@@ -117,9 +124,10 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div className="pt-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                    <div className="px-1 pt-7 pb-2 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                      {/* Lane 1: Summary & Direct View Product CTA */}
                       <div className="space-y-5 lg:col-span-5">
-                        <p className="font-body text-sm sm:text-base leading-[1.45] text-[#241612]">
+                        <p className="font-body text-sm sm:text-base leading-[1.45] text-[#24101E]">
                           {item.summary}
                         </p>
 
@@ -135,24 +143,37 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                         </div>
                       </div>
 
+                      {/* Lane 2: Pinned Tilted Card with MaskingTapeStrip */}
                       <div className="lg:col-span-4">
-                        <TapedCard tiltDeg={-1.5} tapePosition="top">
-                          <h3 className="font-body text-sm font-extrabold uppercase tracking-wide text-[#241612]">
-                            {item.cardTitle}
-                          </h3>
-                          <p className="mt-1 font-body text-xs sm:text-sm leading-[1.45] text-[#241612]">
-                            {item.cardCaption}
-                          </p>
-                        </TapedCard>
+                        <article
+                          style={{
+                            backgroundColor: PALETTE.inkCream,
+                            color: PALETTE.inkKraft,
+                          }}
+                          className="relative rounded-2xl border-2 border-[#241612] px-5 pt-8 pb-5 shadow-[4px_5px_0_#241612] -rotate-1"
+                        >
+                          <MaskingTapeStrip
+                            rotationDeg={-6}
+                            className="absolute -top-3 left-1/2 -translate-x-1/2 z-20"
+                          />
+                          <div className="relative z-10">
+                            <h3 className="font-body text-sm font-extrabold uppercase tracking-wide text-[#24101E]">
+                              {item.cardTitle}
+                            </h3>
+                            <p className="mt-1 font-body text-xs sm:text-sm leading-[1.45] text-[#24101E]">
+                              {item.cardCaption}
+                            </p>
+                          </div>
+                        </article>
                       </div>
 
-                      <div className="flex items-center justify-center gap-2 lg:col-span-3">
-                        {/* Hand-drawn SVG arrow accent */}
+                      {/* Lane 3: Arrow + Rotating/Static TapeRollGraphic Badge */}
+                      <div className="flex items-center justify-center gap-3 lg:col-span-3">
                         <svg
                           aria-hidden="true"
                           focusable="false"
                           viewBox="0 0 48 32"
-                          className="hidden sm:block h-7 w-10 shrink-0 text-[#3B122B]"
+                          className="hidden sm:block h-7 w-10 shrink-0 text-[#4A0F3D]"
                         >
                           <path
                             d="M 4 18 Q 20 8 40 16 M 32 9 L 42 16 L 32 23"
@@ -171,7 +192,11 @@ export function UseCaseSection({ onSelectSku }: UseCaseSectionProps) {
                               : "motion-safe:animate-[spin_18s_linear_infinite]"
                           }
                         >
-                          <SkuRollGraphic sku={sku} size={104} />
+                          <TapeRollGraphic
+                            sku={sku}
+                            size="sm"
+                            className="h-24 w-24"
+                          />
                         </div>
                       </div>
                     </div>

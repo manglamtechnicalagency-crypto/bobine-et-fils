@@ -1,149 +1,62 @@
-import { useId } from "react";
-import { DEFAULT_SKU_ID, PALETTE, SKUS } from "@/config/brand";
+import { PALETTE, SKUS } from "@/config/brand";
 import type { HeroTapeFallbackProps } from "@/types/components";
+import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
 
 export function HeroTapeFallback({
   activeSku,
   className = "",
 }: HeroTapeFallbackProps) {
-  const uid = useId().replace(/:/g, "");
-  const rimPathId = `hero-fallback-rim-${uid}`;
-  const sku =
-    activeSku ?? SKUS.find((item) => item.id === DEFAULT_SKU_ID) ?? SKUS[1];
+  const sku = activeSku ?? SKUS[0];
 
   return (
     <div
       aria-hidden="true"
-      className={`aspect-square w-full max-w-[360px] mx-auto flex items-center justify-center select-none ${className}`}
+      className={
+        className
+          ? `relative w-full max-w-[360px] aspect-square mx-auto flex items-center justify-center select-none ${className}`
+          : "relative w-full max-w-[360px] aspect-square mx-auto flex items-center justify-center select-none"
+      }
     >
+      {/* Layered Acid Lime wound-roll fallback with subtle 3D cylinder base */}
+      <div className="relative z-10 flex items-center justify-center w-full h-full">
+        <div
+          aria-hidden="true"
+          style={{
+            backgroundColor: sku.accentColor,
+            borderColor: PALETTE.inkKraft,
+          }}
+          className="absolute w-[84%] h-[84%] translate-y-3 rounded-full border-[3px] shadow-[6px_12px_0_rgba(36,16,30,0.24)]"
+        />
+        <TapeRollGraphic
+          sku={sku}
+          size="hero"
+          backdropTone={PALETTE.bgPink}
+          className="relative z-10 w-[86%] h-[86%]"
+        />
+      </div>
+
+      {/* Unspooling translucent tape strip feeding downward into Section 2 */}
       <svg
-        viewBox="0 0 360 360"
+        viewBox="0 0 64 160"
+        preserveAspectRatio="none"
         aria-hidden="true"
         focusable="false"
-        className="w-full h-full drop-shadow-[6px_10px_0_rgba(36,22,18,0.28)]"
+        style={{ height: "76px", opacity: 0.9 }}
+        className="pointer-events-none absolute left-1/2 -bottom-10 z-0 w-12 -translate-x-1/2"
       >
-        <defs>
-          <path
-            id={rimPathId}
-            d="M 180, 174 m -104, 0 a 104,104 0 1,1 208,0 a 104,104 0 1,1 -208,0"
-          />
-        </defs>
-
-        {/* Unspooling translucent masking-tape ribbon tail */}
         <path
-          d="M 272 224 L 336 286 L 308 328 L 222 266 Z"
-          fill={PALETTE.tapeCream}
-          fillOpacity="0.88"
-          stroke={PALETTE.inkKraft}
-          strokeWidth="2.5"
-          strokeLinejoin="round"
+          d="M 6 0 L 58 0 L 55 144 L 44 156 L 32 146 L 20 158 L 8 144 Z"
+          fill={PALETTE.tapeTranslucent}
+          stroke="rgba(36, 16, 30, 0.28)"
+          strokeWidth="2"
         />
         <line
-          x1="322"
-          y1="274"
-          x2="296"
-          y2="318"
-          stroke={PALETTE.inkKraft}
-          strokeOpacity="0.28"
-          strokeWidth="1.5"
-          strokeDasharray="4 4"
-        />
-
-        {/* Lower extruded tape cylinder depth for tactile 3D look */}
-        <ellipse
-          cx="180"
-          cy="196"
-          rx="124"
-          ry="118"
-          fill={sku.accentColor}
-          stroke={PALETTE.inkKraft}
+          x1="14"
+          y1="0"
+          x2="14"
+          y2="142"
+          stroke="rgba(255, 255, 255, 0.55)"
           strokeWidth="3"
-        />
-        <ellipse
-          cx="180"
-          cy="196"
-          rx="124"
-          ry="118"
-          fill={PALETTE.inkKraft}
-          fillOpacity="0.12"
-        />
-
-        {/* Top tape face */}
-        <circle
-          cx="180"
-          cy="174"
-          r="124"
-          fill={sku.accentColor}
-          stroke={PALETTE.inkKraft}
-          strokeWidth="3"
-        />
-
-        {/* Subtle tape winding concentric grooves */}
-        <circle
-          cx="180"
-          cy="174"
-          r="116"
-          fill="none"
-          stroke={PALETTE.inkKraft}
-          strokeWidth="1"
-          strokeOpacity="0.22"
-        />
-        <circle
-          cx="180"
-          cy="174"
-          r="92"
-          fill="none"
-          stroke={PALETTE.inkKraft}
-          strokeWidth="1"
-          strokeOpacity="0.2"
-        />
-
-        {/* Rim brand lettering */}
-        <text
-          fill={sku.badgeInk}
-          fontSize="12.5"
-          fontWeight="800"
-          letterSpacing="2"
-          style={{ fontFamily: "var(--font-body), sans-serif" }}
-        >
-          <textPath href={`#${rimPathId}`} startOffset="2%">
-            {`${sku.rimText} ${sku.rimText} ${sku.rimText}`}
-          </textPath>
-        </text>
-
-        {/* Cardboard core */}
-        <circle
-          cx="180"
-          cy="174"
-          r="76"
-          fill={sku.coreColor}
-          stroke={PALETTE.inkKraft}
-          strokeWidth="3"
-        />
-        <circle
-          cx="180"
-          cy="174"
-          r="66"
-          fill="none"
-          stroke={PALETTE.inkKraft}
-          strokeWidth="1"
-          strokeOpacity="0.3"
-          strokeDasharray="8 5"
-        />
-
-        {/* Hollow center cutout showing pink/plum backdrop tone */}
-        <circle
-          cx="180"
-          cy="174"
-          r="54"
-          fill={PALETTE.bgPink}
-          stroke={PALETTE.inkKraft}
-          strokeWidth="3"
-        />
-        <path
-          d="M 131 154 A 54 54 0 0 1 229 154 A 54 38 0 0 0 131 154 Z"
-          fill={sku.coreColor}
-          fillOpacity="0.55"
         />
       </svg>
     </div>
