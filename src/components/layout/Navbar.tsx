@@ -48,7 +48,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
       </a>
 
       <nav
-        aria-label="Navigation principale"
+        aria-label={BRAND.navAriaLabel}
         className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
       >
         <a

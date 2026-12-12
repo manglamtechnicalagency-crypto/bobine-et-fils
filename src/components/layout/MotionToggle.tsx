@@ -17,7 +17,7 @@ export function MotionToggle() {
   return (
     <div
       role="region"
-      aria-label="Préférences d'animation et de son"
+      aria-label={MOTION_TOGGLE_LABELS.regionAria}
       className="fixed bottom-4 right-4 z-50 flex items-center gap-1 rounded-full border-2 border-[#FFF7F0]/25 bg-[#241612] p-1 text-[#FFF7F0] shadow-lg"
     >
       <button

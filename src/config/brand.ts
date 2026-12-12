@@ -50,6 +50,7 @@ export const BRAND = {
     href: "#retailers",
   },
   skipLinkLabel: "Aller au contenu principal",
+  navAriaLabel: "Navigation principale",
   mobileMenuLabel: "MENU",
   mobileMenuCloseLabel: "FERMER",
   mobileMenuAriaLabel: "Ouvrir le menu de navigation",
@@ -249,6 +250,7 @@ export const DESK_COLLAGE = {
   },
   kraftBox: {
     label: "NOTE DE FABRICATION",
+    specStamp: "76 MM • KRAFT",
     body: "Chez Bobine & Fils, chaque rouleau naît d'une obsession simple : offrir une adhérence franche au moment exact où tout menace de glisser. Papiers crêpés souples, colles sans solvant agressif et mandrins en carton recyclé composent une gamme fiable pour les artisans, scénographes et bricoleurs exigeants.",
   },
   lemonCard: {
@@ -323,6 +325,11 @@ export const SPOTLIGHT_UI = {
   datasheetHeading: "Fiche d'atelier & usages recommandés",
   datasheetActionLabel: "Trouver en boutique",
   closeDetailsLabel: "RÉDUIRE",
+  cardVariantLabels: {
+    photo: "À L'ATELIER",
+    spec: "TECHNIQUE",
+    tip: "ASTUCE",
+  },
 } as const;
 
 export const CLOSING_BANNER = {
@@ -373,6 +380,8 @@ export const FOOTER = {
   wordmarkBottom: "TENIR BON",
   tagline: "Maison d'adhésifs de caractère depuis 1984.",
   physicsHint: "Attrapez et lancez les rouleaux ci-dessous",
+  physicsStageAriaLabel:
+    "Aire interactive des quatre rouleaux Bobine & Fils — cliquez ou faites glisser un rouleau",
   columns: [
     {
       title: "Gamme",
@@ -419,6 +428,7 @@ export const FOOTER = {
 } as const;
 
 export const MOTION_TOGGLE_LABELS = {
+  regionAria: "Préférences d'animation et de son",
   motionOn: "MOTION: ON",
   motionOff: "MOTION: OFF",
   motionAria: "Activer ou désactiver les animations",

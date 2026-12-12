@@ -129,7 +129,7 @@ export function DeskCollageSection({
                   {DESK_COLLAGE.kraftBox.label}
                 </span>
                 <span className="text-xs font-extrabold uppercase tracking-widest text-[#241612]/80">
-                  76 MM • KRAFT
+                  {DESK_COLLAGE.kraftBox.specStamp}
                 </span>
               </div>
 

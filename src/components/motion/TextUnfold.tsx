@@ -21,7 +21,6 @@ export function TextUnfold({ children, delay = 0, className }: TextUnfoldProps) 
     if (!container || !content) return;
 
     if (reducedMotion) {
-      gsap.set(content, { clearProps: "all", opacity: 1, y: 0, yPercent: 0 });
       return;
     }
 

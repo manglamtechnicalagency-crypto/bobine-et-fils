@@ -23,7 +23,7 @@ export function CurvedMarquee({
   const textPathRef = useRef<SVGTextPathElement | null>(null);
   const firstUnitRef = useRef<SVGTSpanElement | null>(null);
   const glyphRefs = useRef<Array<SVGGElement | null>>([]);
-  const isVisibleRef = useRef(true);
+  const isVisibleRef = useRef(false);
   const offsetRef = useRef(0);
 
   const phrase = useMemo(
@@ -175,10 +175,6 @@ export function CurvedMarquee({
     );
 
     observer.observe(wrapper);
-
-    if (isVisibleRef.current) {
-      startLoop();
-    }
 
     return () => {
       stopLoop();

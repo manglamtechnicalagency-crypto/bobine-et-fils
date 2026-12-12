@@ -176,7 +176,7 @@ export function SpotlightSection({
                   }}
                   className="inline-block rounded-full border-2 border-[#241612] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
                 >
-                  {activeSku.cards[0].variant}
+                  {SPOTLIGHT_UI.cardVariantLabels[activeSku.cards[0].variant]}
                 </span>
                 <h3 className="mt-3 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#241612]">
                   {activeSku.cards[0].title}
@@ -233,7 +233,7 @@ export function SpotlightSection({
                   }}
                   className="inline-block rounded-full border-2 border-[#241612] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
                 >
-                  {activeSku.cards[1].variant}
+                  {SPOTLIGHT_UI.cardVariantLabels[activeSku.cards[1].variant]}
                 </span>
                 <h3 className="mt-3 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#241612]">
                   {activeSku.cards[1].title}

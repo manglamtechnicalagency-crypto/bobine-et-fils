@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
-import { PALETTE, SKUS } from "@/config/brand";
+import { FOOTER, PALETTE, SKUS } from "@/config/brand";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
-import type { SkuId, SkuItem } from "@/types/brand";
+import type { SkuItem } from "@/types/brand";
 import type { FooterPhysicsStageProps } from "@/types/components";
 
 const STAGE_HEIGHT = 220;
@@ -385,9 +385,17 @@ export function FooterPhysicsStage({
       pointerStart = null;
     };
 
+    const handlePointerCancel = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") {
+        mouse.button = -1;
+      }
+      pointerStart = null;
+    };
+
     canvas.addEventListener("pointerdown", handlePointerDown);
     canvas.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerCancel);
 
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
@@ -425,6 +433,16 @@ export function FooterPhysicsStage({
       canvas.removeEventListener("pointerdown", handlePointerDown);
       canvas.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerCancel);
+      if (mouse.mousemove) {
+        mouse.element.removeEventListener("mousemove", mouse.mousemove);
+      }
+      if (mouse.mousedown) {
+        mouse.element.removeEventListener("mousedown", mouse.mousedown);
+      }
+      if (mouse.mouseup) {
+        mouse.element.removeEventListener("mouseup", mouse.mouseup);
+      }
       Matter.Mouse.clearSourceEvents(mouse);
       Matter.World.clear(engine.world, false);
       Matter.Engine.clear(engine);
@@ -514,7 +532,7 @@ export function FooterPhysicsStage({
       <canvas
         ref={canvasRef}
         style={{ touchAction: "pan-y" }}
-        aria-label="Aire interactive des quatre rouleaux Bobine & Fils — cliquez ou faites glisser un rouleau"
+        aria-label={FOOTER.physicsStageAriaLabel}
         className="block h-[220px] w-full cursor-grab active:cursor-grabbing"
       />
     </div>
