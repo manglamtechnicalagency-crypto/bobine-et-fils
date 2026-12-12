@@ -1,16 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { MapPin } from "lucide-react";
-import { CLOSING_BANNER, PALETTE, SKUS } from "@/config/brand";
+import { Mail, MapPin } from "lucide-react";
+import { CLOSING_BANNER, PALETTE, SKUS, TRADE_CONTACT } from "@/config/brand";
 import { CurveDivider } from "@/components/layout/CurveDivider";
+import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 import { StickerBadge } from "@/components/ui/StickerBadge";
-import { TapedCard } from "@/components/ui/TapedCard";
 import { TactileButton } from "@/components/ui/TactileButton";
 
 export function ClosingBannerSection() {
-  const [stockistsOpen, setStockistsOpen] = useState(false);
+  const { openDrawer } = useStockistDrawer();
 
   return (
     <section
@@ -65,7 +64,7 @@ export function ClosingBannerSection() {
               </div>
             </div>
 
-            {/* Pink-to-Plum Curved Transition inside visual card */}
+            {/* Cream-to-Plum Curved Transition inside visual card */}
             <div>
               <CurveDivider
                 topColor={PALETTE.inkCream}
@@ -130,55 +129,34 @@ export function ClosingBannerSection() {
                 variant="yellow"
                 size="lg"
                 soundKind="peel"
-                aria-expanded={stockistsOpen}
-                aria-controls="retailers-list"
-                onClick={() => setStockistsOpen((prev) => !prev)}
+                aria-haspopup="dialog"
+                onClick={() => openDrawer("All")}
               >
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-                <span>
-                  {stockistsOpen
-                    ? CLOSING_BANNER.ctaCloseLabel
-                    : CLOSING_BANNER.ctaLabel}
-                </span>
+                <MapPin
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>{CLOSING_BANNER.ctaLabel}</span>
+              </TactileButton>
+
+              <TactileButton
+                variant="cream"
+                size="md"
+                soundKind="tap"
+                aria-haspopup="dialog"
+                onClick={() => openDrawer("All", { trade: true })}
+              >
+                <Mail
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+                <span>{TRADE_CONTACT.ctaLabel}</span>
               </TactileButton>
             </div>
           </div>
         </div>
-
-        {/* Accessible Inline Stockist Directory */}
-        {stockistsOpen ? (
-          <div
-            id="retailers-list"
-            className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {CLOSING_BANNER.stockists.map((stockist, index) => (
-              <TapedCard
-                key={stockist.id}
-                tiltDeg={index % 2 === 0 ? -1 : 1}
-                tapePosition="top"
-              >
-                <StickerBadge
-                  bgColor={PALETTE.accentYellow}
-                  textColor={PALETTE.inkKraft}
-                  tiltDeg={0}
-                  showTapeCorners={false}
-                  className="text-[11px]"
-                >
-                  {stockist.city}
-                </StickerBadge>
-                <h3 className="mt-3 font-body text-base font-extrabold text-[#241612]">
-                  {stockist.name}
-                </h3>
-                <p className="mt-1 font-body text-xs sm:text-sm font-medium leading-[1.45] text-[#241612]">
-                  {stockist.address}
-                </p>
-                <p className="mt-2 border-t border-[#241612]/20 pt-2 font-body text-xs font-bold text-[#3B122B]">
-                  {stockist.specialty}
-                </p>
-              </TapedCard>
-            ))}
-          </div>
-        ) : null}
       </div>
     </section>
   );

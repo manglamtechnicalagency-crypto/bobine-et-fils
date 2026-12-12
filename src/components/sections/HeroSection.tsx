@@ -3,11 +3,13 @@
 import { BRAND, PALETTE } from "@/config/brand";
 import type { HeroSectionProps } from "@/types/components";
 import { CurveDivider } from "@/components/layout/CurveDivider";
-import { StickerBadge } from "@/components/ui/StickerBadge";
+import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { HeroTapeFallback } from "@/components/ui/HeroTapeFallback";
 
 export function HeroSection({ sectionRef, tapeSceneSlot }: HeroSectionProps) {
+  const { openDrawer } = useStockistDrawer();
+
   return (
     <section
       ref={sectionRef}
@@ -22,19 +24,7 @@ export function HeroSection({ sectionRef, tapeSceneSlot }: HeroSectionProps) {
               className="font-display uppercase tracking-tight leading-[0.94] text-[clamp(3rem,8.5vw,6.25rem)]"
               style={{ color: PALETTE.bgPlum }}
             >
-              <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span>{BRAND.heroLine1Prefix}</span>{" "}
-                <StickerBadge
-                  aria-hidden="true"
-                  bgColor={PALETTE.accentYellow}
-                  textColor={PALETTE.inkKraft}
-                  tiltDeg={-3}
-                  className="text-sm sm:text-base md:text-lg tracking-wider uppercase align-middle"
-                >
-                  {BRAND.heroBadgeText}
-                </StickerBadge>{" "}
-                <span>{BRAND.heroLine1Suffix}</span>
-              </span>{" "}
+              <span className="block">{BRAND.heroLine1}</span>{" "}
               <span className="block mt-1.5">{BRAND.heroLine2}</span>
             </h1>
 
@@ -56,10 +46,11 @@ export function HeroSection({ sectionRef, tapeSceneSlot }: HeroSectionProps) {
               </TactileButton>
 
               <TactileButton
-                href={BRAND.secondaryCta.href}
                 variant="cream"
                 size="md"
                 soundKind="tap"
+                aria-haspopup="dialog"
+                onClick={() => openDrawer("All")}
               >
                 {BRAND.secondaryCta.label}
               </TactileButton>

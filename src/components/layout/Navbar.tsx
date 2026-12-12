@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { BRAND, NAV_LINKS } from "@/config/brand";
 import type { NavbarProps } from "@/types/components";
@@ -10,6 +11,10 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { playTactileSound } = useMotionPreferences();
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
+  const pathname = usePathname();
+
+  const resolveSectionHref = (href: string) =>
+    pathname && pathname !== "/" && href.startsWith("#") ? `/${href}` : href;
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -42,7 +47,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
     <header className="sticky top-0 z-40 bg-[#FFF7F0]/95 backdrop-blur-md border-b border-[#241612]/15 text-[#241612]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-[#241612] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#FFF7F0] focus:outline-2 focus:outline-offset-2 focus:outline-[#F7D131]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#241612] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#FFF7F0] focus:outline-2 focus:outline-offset-2 focus:outline-[#F7D131]"
       >
         {BRAND.skipLinkLabel}
       </a>
@@ -52,7 +57,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
         className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
       >
         <a
-          href="#main-content"
+          href="#top"
           onClick={() => playTactileSound("tap")}
           className="inline-flex items-center gap-2 rounded-md px-1 py-1 text-lg font-extrabold tracking-tight text-[#241612] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B122B]"
         >
@@ -71,7 +76,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
             {links.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={resolveSectionHref(item.href)}
                   onClick={() => playTactileSound("tap")}
                   className="rounded-md px-2 py-1.5 text-sm font-bold text-[#241612] transition-colors hover:text-[#3B122B] hover:underline hover:decoration-2 hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B122B]"
                 >
@@ -82,7 +87,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
           </ul>
 
           <a
-            href={BRAND.primaryCta.href}
+            href={resolveSectionHref(BRAND.primaryCta.href)}
             onClick={() => playTactileSound("tap")}
             className="inline-flex min-h-[40px] items-center justify-center rounded-full border-2 border-[#241612] bg-[#F7D131] px-5 py-2 text-sm font-extrabold text-[#241612] shadow-[2px_3px_0_#241612] transition-transform active:translate-x-[1px] active:translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B122B]"
           >
@@ -123,7 +128,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
             {links.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={resolveSectionHref(item.href)}
                   onClick={handleNavClick}
                   className="flex min-h-[44px] items-center rounded-xl border border-transparent px-3 py-2 text-base font-bold text-[#241612] hover:border-[#241612]/20 hover:bg-[#F3E7C9]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B122B]"
                 >
@@ -134,7 +139,7 @@ export function Navbar({ links = NAV_LINKS }: NavbarProps) {
           </ul>
           <div className="mt-3 pt-3 border-t border-[#241612]/15">
             <a
-              href={BRAND.primaryCta.href}
+              href={resolveSectionHref(BRAND.primaryCta.href)}
               onClick={handleNavClick}
               className="flex min-h-[44px] w-full items-center justify-center rounded-full border-2 border-[#241612] bg-[#F7D131] px-5 py-2.5 text-sm font-extrabold text-[#241612] shadow-[2px_3px_0_#241612] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B122B]"
             >

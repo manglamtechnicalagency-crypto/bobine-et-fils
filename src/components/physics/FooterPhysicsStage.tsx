@@ -127,6 +127,9 @@ export function FooterPhysicsStage({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [hasEnteredView, setHasEnteredView] = useState(false);
+  const isInViewRef = useRef(false);
+  const pauseSimRef = useRef<(() => void) | null>(null);
+  const resumeSimRef = useRef<(() => void) | null>(null);
 
   const onSelectSkuRef = useRef(onSelectSku);
   onSelectSkuRef.current = onSelectSku;
@@ -138,10 +141,21 @@ export function FooterPhysicsStage({
     const container = containerRef.current;
     if (!container) return;
 
+    if (typeof IntersectionObserver === "undefined") {
+      isInViewRef.current = true;
+      setHasEnteredView(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
+        const visible = Boolean(entries[0]?.isIntersecting);
+        isInViewRef.current = visible;
+        if (visible) {
           setHasEnteredView(true);
+          resumeSimRef.current?.();
+        } else {
+          pauseSimRef.current?.();
         }
       },
       { threshold: 0.1 }
@@ -266,7 +280,9 @@ export function FooterPhysicsStage({
     let rafId = 0;
     let isSimActive = false;
     let isDragging = false;
+    let isSettled = false;
     let tickCount = 0;
+    let settledTicks = 0;
     let disposed = false;
 
     const renderFrame = () => {
@@ -289,9 +305,11 @@ export function FooterPhysicsStage({
     };
 
     const startSimulation = () => {
-      if (disposed || isSimActive) return;
+      if (disposed || isSimActive || !isInViewRef.current) return;
       isSimActive = true;
+      isSettled = false;
       tickCount = 0;
+      settledTicks = 0;
       Matter.Runner.run(runner, engine);
       if (rafId === 0) {
         rafId = window.requestAnimationFrame(drawLoop);
@@ -309,26 +327,51 @@ export function FooterPhysicsStage({
       renderFrame();
     };
 
-    Matter.Events.on(engine, "afterUpdate", () => {
-      tickCount += 1;
-      if (
-        tickCount > 30 &&
-        !isDragging &&
-        rollBodies.every((body) => body.speed < 0.05)
-      ) {
-        stopSimulation();
+    pauseSimRef.current = () => {
+      stopSimulation();
+    };
+
+    resumeSimRef.current = () => {
+      if (!isSettled) {
+        startSimulation();
       }
-    });
+    };
 
-    Matter.Events.on(mouseConstraint, "startdrag", () => {
+    const handleAfterUpdate = () => {
+      tickCount += 1;
+      const allSettled =
+        !isDragging &&
+        rollBodies.every(
+          (body) => body.speed < 0.05 && body.angularSpeed < 0.01
+        );
+
+      if (tickCount > 30 && allSettled) {
+        settledTicks += 1;
+        if (settledTicks >= 10) {
+          isSettled = true;
+          stopSimulation();
+        }
+      } else {
+        settledTicks = 0;
+      }
+    };
+
+    const handleStartDrag = () => {
       isDragging = true;
+      isSettled = false;
+      settledTicks = 0;
       startSimulation();
-    });
+    };
 
-    Matter.Events.on(mouseConstraint, "enddrag", () => {
+    const handleEndDrag = () => {
       isDragging = false;
       tickCount = 0;
-    });
+      settledTicks = 0;
+    };
+
+    Matter.Events.on(engine, "afterUpdate", handleAfterUpdate);
+    Matter.Events.on(mouseConstraint, "startdrag", handleStartDrag);
+    Matter.Events.on(mouseConstraint, "enddrag", handleEndDrag);
 
     let pointerStart: { x: number; y: number } | null = null;
 
@@ -419,17 +462,31 @@ export function FooterPhysicsStage({
         Matter.Body.setPosition(body, { x: clampedX, y: clampedY });
       }
 
+      isSettled = false;
       tickCount = 0;
-      startSimulation();
+      settledTicks = 0;
+      if (isInViewRef.current) {
+        startSimulation();
+      } else {
+        renderFrame();
+      }
     });
 
     resizeObserver.observe(container);
-    startSimulation();
+    renderFrame();
+    if (isInViewRef.current) {
+      startSimulation();
+    }
 
     return () => {
       disposed = true;
+      pauseSimRef.current = null;
+      resumeSimRef.current = null;
       stopSimulation();
       resizeObserver.disconnect();
+      Matter.Events.off(engine, "afterUpdate", handleAfterUpdate);
+      Matter.Events.off(mouseConstraint, "startdrag", handleStartDrag);
+      Matter.Events.off(mouseConstraint, "enddrag", handleEndDrag);
       canvas.removeEventListener("pointerdown", handlePointerDown);
       canvas.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
@@ -477,6 +534,7 @@ export function FooterPhysicsStage({
             <svg
               viewBox="0 0 88 88"
               aria-hidden="true"
+              focusable="false"
               className="h-16 w-16 sm:h-20 sm:w-20 drop-shadow-[2px_3px_0_#241612]"
             >
               <circle

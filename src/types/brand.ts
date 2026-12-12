@@ -1,6 +1,10 @@
 export type SkuId = "adhesif-colis" | "ruban-peintre" | "double-face" | "ruban-toile";
-export type UseCaseId = "creer" | "reparer" | "proteger";
+export type SkuKey = "parcel" | "painter" | "doubleSided" | "gaffer";
+export type UseCaseId = "creer" | "reparer" | "proteger" | "monter";
+export type StockistCity = "All" | "Paris" | "Lyon" | "Nantes" | "Bordeaux";
+export type StockistCityName = Exclude<StockistCity, "All">;
 export type TactileSoundKind = "tap" | "peel" | "snap" | "pop";
+export type FooterLinkAction = "stockists" | "trade";
 
 export interface NavLinkItem {
   label: string;
@@ -17,9 +21,9 @@ export interface SkuCardData {
 
 export interface SkuItem {
   id: SkuId;
-  name: string;           // e.g. "RUBAN PEINTRE"
-  tabLabel: string;       // e.g. "Ruban Peintre"
-  subtitle: string;       // e.g. "LE CRÉATIF"
+  name: string;           // e.g. "PAINTER'S TAPE"
+  tabLabel: string;       // e.g. "Painter's Tape"
+  subtitle: string;       // e.g. "THE CREATIVE"
   category: string;       // e.g. "Clean-Edge Masking & Craft"
   accentColor: string;    // Tape rim color
   coreColor: string;      // Cardboard core color (#C69C6D)
@@ -40,8 +44,8 @@ export interface SkuItem {
 
 export interface UseCaseItem {
   id: UseCaseId;
-  number: string;         // "01" | "02" | "03"
-  title: string;          // "POUR CRÉER" | "POUR RÉPARER" | "POUR PROTÉGER"
+  number: string;         // "01" | "02" | "03" | "04"
+  title: string;          // "TO CREATE" | "TO REPAIR" | "TO PROTECT" | "TO MOUNT"
   skuId: SkuId;
   skuLabel: string;
   summary: string;
@@ -50,19 +54,43 @@ export interface UseCaseItem {
   accentColor: string;
 }
 
+export interface ReceiptLineItem {
+  label: string;
+  spec: string;
+  qty: string;
+}
+
+export interface FooterLinkItem {
+  label: string;
+  href?: string;
+  skuId?: SkuId;
+  stockistCity?: StockistCityName;
+  action?: FooterLinkAction;
+  external?: boolean;
+}
+
 export interface FooterColumn {
   title: string;
-  links: Array<{
-    label: string;
-    href?: string;
-    skuId?: SkuId;
-  }>;
+  links: readonly FooterLinkItem[];
 }
 
 export interface StockistItem {
   id: string;
+  city: StockistCityName;
+  district: string;
+  shopName: string;
   name: string;
-  city: string;
   address: string;
+  hours: string;
+  mapsUrl: string;
+  skusCarried: readonly SkuKey[];
   specialty: string;
+}
+
+export interface TradeContactInfo {
+  email: string;
+  subject: string;
+  ctaLabel: string;
+  heading: string;
+  description: string;
 }

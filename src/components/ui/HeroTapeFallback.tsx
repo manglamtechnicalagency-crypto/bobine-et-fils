@@ -18,6 +18,8 @@ export function HeroTapeFallback({
     >
       <svg
         viewBox="0 0 360 360"
+        aria-hidden="true"
+        focusable="false"
         className="w-full h-full drop-shadow-[6px_10px_0_rgba(36,22,18,0.28)]"
       >
         <defs>

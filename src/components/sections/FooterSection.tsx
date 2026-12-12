@@ -1,16 +1,109 @@
 "use client";
 
+import Link from "next/link";
 import { FOOTER, PALETTE } from "@/config/brand";
+import type { FooterLinkItem } from "@/types/brand";
 import type { FooterSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
+import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { CurveDivider } from "@/components/layout/CurveDivider";
 import { FooterPhysicsFallback } from "@/components/ui/FooterPhysicsFallback";
+
+const FOOTER_ITEM_CLASS =
+  "cursor-pointer rounded text-left font-body text-sm font-medium text-[#FFF7F0] underline-offset-4 transition-colors hover:text-[#F7D131] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131]";
 
 export function FooterSection({
   onSelectSku,
   physicsSlot,
 }: FooterSectionProps) {
   const { playTactileSound } = useMotionPreferences();
+  const { openDrawer } = useStockistDrawer();
+
+  const renderFooterLink = (link: FooterLinkItem) => {
+    if (link.skuId) {
+      const skuId = link.skuId;
+      return (
+        <button
+          type="button"
+          onClick={() => {
+            playTactileSound("pop");
+            onSelectSku(skuId);
+          }}
+          className={FOOTER_ITEM_CLASS}
+        >
+          {link.label}
+        </button>
+      );
+    }
+
+    if (link.stockistCity) {
+      const city = link.stockistCity;
+      return (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            playTactileSound("tap");
+            openDrawer(city);
+          }}
+          className={FOOTER_ITEM_CLASS}
+        >
+          {link.label}
+        </button>
+      );
+    }
+
+    if (link.action === "stockists") {
+      return (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            playTactileSound("tap");
+            openDrawer("All");
+          }}
+          className={FOOTER_ITEM_CLASS}
+        >
+          {link.label}
+        </button>
+      );
+    }
+
+    if (link.action === "trade") {
+      return (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            playTactileSound("tap");
+            openDrawer("All", { trade: true });
+          }}
+          className={FOOTER_ITEM_CLASS}
+        >
+          {link.label}
+        </button>
+      );
+    }
+
+    if (link.href) {
+      return (
+        <a
+          href={link.href}
+          target={link.external ? "_blank" : undefined}
+          rel={link.external ? "noopener noreferrer" : undefined}
+          onClick={() => playTactileSound("tap")}
+          className={FOOTER_ITEM_CLASS}
+        >
+          {link.label}
+          {link.external ? (
+            <span className="sr-only"> (opens in new tab)</span>
+          ) : null}
+        </a>
+      );
+    }
+
+    return null;
+  };
 
   return (
     <footer
@@ -45,28 +138,7 @@ export function FooterSection({
               </h2>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
-                  <li key={link.label}>
-                    {link.skuId ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          playTactileSound("pop");
-                          onSelectSku(link.skuId!);
-                        }}
-                        className="cursor-pointer rounded text-left font-body text-sm font-medium text-[#FFF7F0] underline-offset-4 transition-colors hover:text-[#F7D131] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131]"
-                      >
-                        {link.label}
-                      </button>
-                    ) : (
-                      <a
-                        href={link.href ?? "#footer"}
-                        onClick={() => playTactileSound("tap")}
-                        className="rounded font-body text-sm font-medium text-[#FFF7F0] underline-offset-4 transition-colors hover:text-[#F7D131] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131]"
-                      >
-                        {link.label}
-                      </a>
-                    )}
-                  </li>
+                  <li key={link.label}>{renderFooterLink(link)}</li>
                 ))}
               </ul>
             </div>
@@ -111,13 +183,13 @@ export function FooterSection({
           <ul className="flex flex-wrap items-center gap-6">
             {FOOTER.legalLinks.map((item) => (
               <li key={item.label}>
-                <a
+                <Link
                   href={item.href}
                   onClick={() => playTactileSound("tap")}
                   className="rounded font-body font-semibold text-[#FFF7F0] underline-offset-4 hover:text-[#F7D131] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131]"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

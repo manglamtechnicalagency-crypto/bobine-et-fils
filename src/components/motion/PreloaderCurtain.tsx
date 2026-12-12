@@ -141,6 +141,8 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
             <svg
               viewBox="0 0 1440 1000"
               preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
               className="block h-full w-full"
             >
               <path

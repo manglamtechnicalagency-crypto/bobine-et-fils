@@ -12,7 +12,6 @@ export interface SkuRollGraphicProps {
 export function SkuRollGraphic({
   sku,
   size = 180,
-  decorative = true,
   className = "",
 }: SkuRollGraphicProps) {
   const uid = useId().replace(/:/g, "");
@@ -23,9 +22,8 @@ export function SkuRollGraphic({
       width={size}
       height={size}
       viewBox="0 0 200 200"
-      aria-hidden={decorative ? "true" : undefined}
-      role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : `${sku.tabLabel} — ${sku.subtitle}`}
+      aria-hidden="true"
+      focusable="false"
       className={`block shrink-0 select-none ${className}`}
     >
       <defs>

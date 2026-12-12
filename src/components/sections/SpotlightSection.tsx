@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { PALETTE, SKUS, SPOTLIGHT_UI } from "@/config/brand";
 import type { SpotlightSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
+import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { CurveDivider } from "@/components/layout/CurveDivider";
 import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
 import { StickerBadge } from "@/components/ui/StickerBadge";
@@ -16,6 +17,7 @@ export function SpotlightSection({
 }: SpotlightSectionProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const { playTactileSound } = useMotionPreferences();
+  const { openDrawer } = useStockistDrawer();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeIndex = Math.max(
@@ -265,10 +267,11 @@ export function SpotlightSection({
                   </h3>
                 </div>
                 <TactileButton
-                  href="#retailers"
                   variant="yellow"
                   size="md"
                   soundKind="tap"
+                  aria-haspopup="dialog"
+                  onClick={() => openDrawer("All")}
                 >
                   {SPOTLIGHT_UI.datasheetActionLabel}
                 </TactileButton>

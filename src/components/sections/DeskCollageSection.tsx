@@ -92,8 +92,11 @@ export function DeskCollageSection({
                     key={line.label}
                     className="flex items-center justify-between gap-2"
                   >
-                    <span>{line.label}</span>
-                    <span className="rounded bg-[#F3E7C9] px-1.5 py-0.5 border border-[#241612]/30">
+                    <span>
+                      {line.label}{" "}
+                      <span className="text-[#3B122B]">· {line.spec}</span>
+                    </span>
+                    <span className="shrink-0 rounded bg-[#F3E7C9] px-1.5 py-0.5 border border-[#241612]/30">
                       {line.qty}
                     </span>
                   </li>
@@ -128,7 +131,7 @@ export function DeskCollageSection({
                 <span className="inline-block rounded-md border-2 border-[#241612] bg-[#F3E7C9] px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#241612]">
                   {DESK_COLLAGE.kraftBox.label}
                 </span>
-                <span className="text-xs font-extrabold uppercase tracking-widest text-[#241612]/80">
+                <span className="text-xs font-extrabold uppercase tracking-widest text-[#241612]">
                   {DESK_COLLAGE.kraftBox.specStamp}
                 </span>
               </div>
@@ -163,7 +166,12 @@ export function DeskCollageSection({
                 aria-hidden="true"
                 className="mt-3 flex items-center justify-center rounded-xl border-2 border-[#241612] bg-[#F3E7C9] p-3"
               >
-                <svg viewBox="0 0 160 110" className="h-24 w-full">
+                <svg
+                  viewBox="0 0 160 110"
+                  aria-hidden="true"
+                  focusable="false"
+                  className="h-24 w-full"
+                >
                   {/* Botanical branch */}
                   <path
                     d="M 22 72 Q 72 52 136 32"
@@ -221,7 +229,12 @@ export function DeskCollageSection({
                 aria-hidden="true"
                 className="flex items-center justify-center rounded-xl border-2 border-[#241612] bg-[#F8C8DC] p-3"
               >
-                <svg viewBox="0 0 160 110" className="h-24 w-full">
+                <svg
+                  viewBox="0 0 160 110"
+                  aria-hidden="true"
+                  focusable="false"
+                  className="h-24 w-full"
+                >
                   {/* Striped gift box body */}
                   <rect
                     x="36"

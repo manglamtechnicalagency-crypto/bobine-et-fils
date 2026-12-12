@@ -75,3 +75,7 @@ export interface CurveDividerProps {
 export interface NavbarProps {
   links?: readonly NavLinkItem[];
 }
+
+export interface StockistDrawerProviderProps {
+  children: ReactNode;
+}

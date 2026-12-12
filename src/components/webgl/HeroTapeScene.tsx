@@ -325,6 +325,7 @@ function StaticHeroTapeSvg({ sku }: { sku: SkuItem }) {
     <svg
       viewBox="0 0 360 360"
       aria-hidden="true"
+      focusable="false"
       className="h-full w-full drop-shadow-[4px_6px_0_#241612]"
     >
       {/* 3D depth rim */}
@@ -419,7 +420,7 @@ export function HeroTapeScene({
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
-    if (!wrapper) return;
+    if (!wrapper || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -476,7 +477,7 @@ export function HeroTapeScene({
           <WebGLErrorBoundary fallback={fallbackElement}>
             <Canvas
               dpr={[1, 1.75]}
-              frameloop={isVisible ? "always" : "demand"}
+              frameloop={isVisible && !reducedMotion ? "always" : "demand"}
               gl={{ antialias: true, alpha: true }}
               camera={{ position: [0, 0.3, 4.1], fov: 36 }}
               className="h-full w-full"
@@ -503,6 +504,7 @@ export function HeroTapeScene({
         viewBox="0 0 64 160"
         preserveAspectRatio="none"
         aria-hidden="true"
+        focusable="false"
         style={{ height: "76px", opacity: 0.85 }}
         className="pointer-events-none absolute left-1/2 -bottom-10 z-0 w-12 -translate-x-1/2 transition-[opacity] duration-150"
       >
