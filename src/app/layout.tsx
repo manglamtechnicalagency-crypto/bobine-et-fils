@@ -32,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="fr"
+      lang="en"
       className={`${anton.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen antialiased selection:bg-[#F7D131] selection:text-[#241612]">

@@ -468,7 +468,7 @@ export function FooterPhysicsStage({
               playTactileSound("pop");
               onSelectSku?.(sku.id);
             }}
-            aria-label={`Découvrir ${sku.tabLabel}`}
+            aria-label={`Explore ${sku.tabLabel}`}
             style={{
               transform: `rotate(${(idx % 2 === 0 ? -1 : 1) * (4 + idx * 2)}deg)`,
             }}
