@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "../styles/tactile.css";
+
+:root {
+  --bg-pink: #f8c8dc;
+  --bg-plum: #3b122b;
+  --bg-orange: #f4602a;
+  --bg-kraft: #c69c6d;
+  --ink-kraft: #241612;
+  --ink-cream: #fff7f0;
+  --tape-cream: #f3e7c9;
+  --accent-lime: #b8e92d;
+  --accent-yellow: #f7d131;
+  --accent-cyan: #34c6f4;
+  --accent-coral: #f24c4c;
+  --accent-cobalt: #2952e3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-pink);
+  color: var(--ink-kraft);
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

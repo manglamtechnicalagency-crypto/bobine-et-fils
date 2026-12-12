@@ -1,0 +1,53 @@
+/* Tactile surface textures, masking tape edges, and physical card shadows */
+
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.tape-tab-torn {
+  background-color: var(--tape-cream, #f3e7c9);
+  color: var(--ink-kraft, #241612);
+  border: 1px solid rgba(36, 22, 18, 0.2);
+  box-shadow: 2px 3px 0 rgba(36, 22, 18, 0.22);
+  clip-path: polygon(
+    2% 0%,
+    98% 2%,
+    96% 18%,
+    100% 34%,
+    97% 52%,
+    100% 70%,
+    96% 86%,
+    99% 100%,
+    3% 98%,
+    0% 82%,
+    4% 64%,
+    0% 46%,
+    3% 28%,
+    0% 12%
+  );
+}
+
+.tape-strip-translucent {
+  background-color: rgba(243, 231, 201, 0.84);
+  border: 1px solid rgba(36, 22, 18, 0.2);
+  box-shadow: 0 2px 6px rgba(36, 22, 18, 0.14);
+}
+
+.tactile-shadow-ink {
+  box-shadow: 4px 5px 0 #241612;
+}
+
+.tactile-shadow-sm {
+  box-shadow: 2px 3px 0 #241612;
+}
