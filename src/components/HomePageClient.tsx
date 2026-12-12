@@ -2,7 +2,12 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useRef, useState } from "react";
-import { DEFAULT_SKU_ID, SKUS, SPOTLIGHT_UI } from "@/config/brand";
+import {
+  DEFAULT_SKU_ID,
+  FOOTER_PHYSICS_SKUS,
+  SKUS,
+  SPOTLIGHT_UI,
+} from "@/config/brand";
 import type { SkuId } from "@/types/brand";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
 import { PreloaderCurtain } from "@/components/motion/PreloaderCurtain";
@@ -31,7 +36,7 @@ const DynamicFooterPhysicsStage = dynamic(
   () => import("@/components/physics/FooterPhysicsStage"),
   {
     ssr: false,
-    loading: () => <FooterPhysicsFallback skus={SKUS} />,
+    loading: () => <FooterPhysicsFallback skus={FOOTER_PHYSICS_SKUS} />,
   }
 );
 
@@ -60,7 +65,7 @@ export function HomePageClient() {
     <>
       <PreloaderCurtain />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <HeroSection
           sectionRef={heroSectionRef}
           tapeSceneSlot={
@@ -90,7 +95,7 @@ export function HomePageClient() {
         onSelectSku={handleSelectSku}
         physicsSlot={
           <DynamicFooterPhysicsStage
-            skus={SKUS}
+            skus={FOOTER_PHYSICS_SKUS}
             onSelectSku={handleSelectSku}
           />
         }

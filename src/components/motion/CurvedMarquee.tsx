@@ -111,10 +111,18 @@ export function CurvedMarquee({
     };
 
     // Place initial positions immediately (also covers reducedMotion static view)
-    offsetRef.current = offsetRef.current % unitLen;
+    offsetRef.current = unitLen > 0 ? offsetRef.current % unitLen : 0;
+    if (Number.isNaN(offsetRef.current)) {
+      offsetRef.current = 0;
+    }
     updateFrame(offsetRef.current);
 
     if (reducedMotion) {
+      isVisibleRef.current = false;
+      return;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
       return;
     }
 
@@ -196,6 +204,7 @@ export function CurvedMarquee({
         viewBox="0 0 1440 160"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
+        focusable="false"
         className="block h-[96px] w-full sm:h-[120px] md:h-[144px]"
       >
         <defs>
@@ -205,6 +214,7 @@ export function CurvedMarquee({
         {/* Crisp tactile ribbon border */}
         <use
           href={`#${pathId}`}
+          aria-hidden="true"
           stroke={PALETTE.inkKraft}
           strokeWidth={58}
           strokeLinecap="round"
@@ -212,6 +222,7 @@ export function CurvedMarquee({
         />
         <use
           href={`#${pathId}`}
+          aria-hidden="true"
           stroke={PALETTE.bgPink}
           strokeWidth={52}
           strokeLinecap="round"
@@ -219,6 +230,7 @@ export function CurvedMarquee({
         />
 
         <text
+          aria-hidden="true"
           fill={PALETTE.bgPlum}
           fontSize="21"
           fontWeight="800"
@@ -226,10 +238,19 @@ export function CurvedMarquee({
           dominantBaseline="central"
           className="font-display uppercase"
         >
-          <textPath ref={textPathRef} href={`#${pathId}`} startOffset="0">
-            <tspan ref={firstUnitRef}>{unitText}</tspan>
+          <textPath
+            ref={textPathRef}
+            href={`#${pathId}`}
+            startOffset="0"
+            aria-hidden="true"
+          >
+            <tspan ref={firstUnitRef} aria-hidden="true">
+              {unitText}
+            </tspan>
             {glyphIndices.slice(1).map((idx) => (
-              <tspan key={idx}>{unitText}</tspan>
+              <tspan key={idx} aria-hidden="true">
+                {unitText}
+              </tspan>
             ))}
           </textPath>
         </text>
@@ -239,6 +260,7 @@ export function CurvedMarquee({
           return (
             <g
               key={`glyph-${idx}`}
+              aria-hidden="true"
               ref={(el) => {
                 glyphRefs.current[idx] = el;
               }}

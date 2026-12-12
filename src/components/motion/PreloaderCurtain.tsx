@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { BRAND, PALETTE, PRELOADER_BANDS } from "@/config/brand";
+import { PRELOADER_BANDS } from "@/config/brand";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
+import { BrandStickerLogo } from "@/components/ui/BrandStickerLogo";
 import type { PreloaderCurtainProps } from "@/types/components";
 
 const SEEN_INTRO_KEY = "seen_intro";
@@ -141,6 +142,8 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
             <svg
               viewBox="0 0 1440 1000"
               preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
               className="block h-full w-full"
             >
               <path
@@ -157,21 +160,7 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
         style={{ zIndex: PRELOADER_BANDS.length + 2 }}
         className="absolute inset-0 flex items-center justify-center p-6"
       >
-        <div
-          style={{
-            backgroundColor: PALETTE.accentYellow,
-            color: PALETTE.inkKraft,
-          }}
-          className="relative -rotate-3 rounded-2xl border-2 border-[#241612] px-6 py-3 shadow-[4px_5px_0_#241612]"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute -top-2.5 left-6 h-4 w-12 -rotate-6 border border-[#241612]/20 bg-[#F3E7C9]/85"
-          />
-          <span className="font-display text-3xl sm:text-4xl tracking-wider uppercase">
-            {BRAND.name}
-          </span>
-        </div>
+        <BrandStickerLogo size="lg" decorative />
       </div>
     </div>
   );

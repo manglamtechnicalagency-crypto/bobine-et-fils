@@ -1,14 +1,16 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { PALETTE, SKUS, SPOTLIGHT_UI } from "@/config/brand";
 import type { SpotlightSectionProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
+import { useStockistDrawer } from "@/components/layout/StockistDrawerProvider";
 import { CurveDivider } from "@/components/layout/CurveDivider";
-import { SkuRollGraphic } from "@/components/ui/SkuRollGraphic";
+import { MaskingTapeStrip } from "@/components/ui/MaskingTapeStrip";
 import { StickerBadge } from "@/components/ui/StickerBadge";
-import { TapedCard } from "@/components/ui/TapedCard";
 import { TactileButton } from "@/components/ui/TactileButton";
+import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
+import { TornStickerButton } from "@/components/ui/TornStickerButton";
 
 export function SpotlightSection({
   activeSkuId,
@@ -16,6 +18,7 @@ export function SpotlightSection({
 }: SpotlightSectionProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const { playTactileSound } = useMotionPreferences();
+  const { openDrawer } = useStockistDrawer();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeIndex = Math.max(
@@ -51,6 +54,17 @@ export function SpotlightSection({
       handleSelect(nextIndex);
       tabRefs.current[nextIndex]?.focus();
     }
+  };
+
+  const isDisplayYellow = activeSku.displayColor === PALETTE.displayYellow;
+  const titleStyle: CSSProperties = {
+    color: activeSku.displayColor ?? activeSku.spotlightInk,
+    ...(isDisplayYellow
+      ? {
+          WebkitTextStroke: "3px #4A0F3D",
+          paintOrder: "stroke fill",
+        }
+      : {}),
   };
 
   return (
@@ -135,7 +149,7 @@ export function SpotlightSection({
           aria-labelledby={`sku-tab-${activeSku.id}`}
           className="mt-10"
         >
-          {/* Oversized SKU Title */}
+          {/* Oversized SKU Title — cleanly separated above center TapeRollGraphic */}
           <div className="flex flex-col items-center text-center">
             <StickerBadge
               bgColor={activeSku.accentColor}
@@ -147,66 +161,76 @@ export function SpotlightSection({
             </StickerBadge>
 
             <h2
-              className="mt-4 font-display uppercase text-5xl sm:text-7xl lg:text-8xl leading-[0.92] tracking-tight"
-              style={{ color: activeSku.spotlightInk }}
+              className="mt-4 font-display uppercase text-5xl sm:text-7xl lg:text-8xl leading-[0.92] tracking-tight type-extruded"
+              style={titleStyle}
             >
               {activeSku.name}
             </h2>
 
             <p
-              className="mt-2 font-body text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em]"
+              className="mt-3 font-body text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em]"
               style={{ color: activeSku.spotlightInk }}
             >
               {activeSku.category}
             </p>
           </div>
 
-          {/* Stage Grid: Flanking Taped Cards + Centered SkuRollGraphic */}
+          {/* Stage Grid: Flanking Tilted Lifestyle Cards + Centered TapeRollGraphic */}
           <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Left Card */}
+            {/* Left Lifestyle Card */}
             <div className="order-2 lg:order-1 lg:col-span-3">
-              <TapedCard
-                tiltDeg={activeSku.cards[0].tiltDeg}
-                tapePosition="corners"
+              <article
+                style={{
+                  backgroundColor: PALETTE.inkCream,
+                  color: PALETTE.inkKraft,
+                  transform: `rotate(${activeSku.cards[0].tiltDeg}deg)`,
+                }}
+                className="relative rounded-2xl border-2 border-[#241612] px-5 pt-8 pb-6 shadow-[4px_5px_0_#241612]"
               >
-                <span
-                  style={{
-                    backgroundColor: activeSku.accentColor,
-                    color: activeSku.badgeInk,
-                  }}
-                  className="inline-block rounded-full border-2 border-[#241612] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
-                >
-                  {SPOTLIGHT_UI.cardVariantLabels[activeSku.cards[0].variant]}
-                </span>
-                <h3 className="mt-3 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#241612]">
-                  {activeSku.cards[0].title}
-                </h3>
-                <p className="mt-1.5 font-body text-sm leading-[1.45] text-[#241612]">
-                  {activeSku.cards[0].caption}
-                </p>
-              </TapedCard>
+                <MaskingTapeStrip
+                  rotationDeg={-12}
+                  className="absolute -top-3 left-4 z-20"
+                />
+                <div className="relative z-10">
+                  <span
+                    style={{
+                      backgroundColor: activeSku.accentColor,
+                      color: activeSku.badgeInk,
+                    }}
+                    className="inline-block rounded-full border-2 border-[#241612] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
+                  >
+                    {SPOTLIGHT_UI.cardVariantLabels[activeSku.cards[0].variant]}
+                  </span>
+                  <h3 className="mt-3 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#24101E]">
+                    {activeSku.cards[0].title}
+                  </h3>
+                  <p className="mt-1.5 font-body text-sm leading-[1.45] text-[#24101E]">
+                    {activeSku.cards[0].caption}
+                  </p>
+                </div>
+              </article>
             </div>
 
-            {/* Center Roll + Description + CTA */}
+            {/* Center Roll + Description + TornStickerButton CTA */}
             <div className="order-1 flex flex-col items-center text-center lg:order-2 lg:col-span-6">
-              <div className="relative flex items-center justify-center rounded-full border-2 border-[#241612] bg-[#FFF7F0]/90 p-5 sm:p-7 shadow-[6px_8px_0_#241612]">
-                <SkuRollGraphic
+              <div className="relative flex items-center justify-center py-2">
+                <TapeRollGraphic
                   sku={activeSku}
-                  size={216}
-                  className="w-44 h-44 sm:w-56 sm:h-56"
+                  size="lg"
+                  backdropTone={activeSku.spotlightBg}
+                  className="h-48 w-48 sm:h-56 sm:w-56"
                 />
               </div>
 
               <p
-                className="mt-6 max-w-lg font-body text-base sm:text-lg font-medium leading-[1.45]"
+                className="mt-5 max-w-lg font-body text-base sm:text-lg font-semibold leading-[1.45]"
                 style={{ color: activeSku.spotlightInk }}
               >
                 {activeSku.description}
               </p>
 
               <div className="mt-6">
-                <TactileButton
-                  variant="cream"
+                <TornStickerButton
                   size="lg"
                   soundKind="peel"
                   aria-expanded={detailsOpen}
@@ -216,32 +240,42 @@ export function SpotlightSection({
                   {detailsOpen
                     ? SPOTLIGHT_UI.closeDetailsLabel
                     : activeSku.ctaLabel}
-                </TactileButton>
+                </TornStickerButton>
               </div>
             </div>
 
-            {/* Right Card */}
+            {/* Right Lifestyle Card */}
             <div className="order-3 lg:col-span-3">
-              <TapedCard
-                tiltDeg={activeSku.cards[1].tiltDeg}
-                tapePosition="top"
+              <article
+                style={{
+                  backgroundColor: PALETTE.inkCream,
+                  color: PALETTE.inkKraft,
+                  transform: `rotate(${activeSku.cards[1].tiltDeg}deg)`,
+                }}
+                className="relative rounded-2xl border-2 border-[#241612] px-5 pt-8 pb-6 shadow-[4px_5px_0_#241612]"
               >
-                <span
-                  style={{
-                    backgroundColor: activeSku.accentColor,
-                    color: activeSku.badgeInk,
-                  }}
-                  className="inline-block rounded-full border-2 border-[#241612] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
-                >
-                  {SPOTLIGHT_UI.cardVariantLabels[activeSku.cards[1].variant]}
-                </span>
-                <h3 className="mt-3 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#241612]">
-                  {activeSku.cards[1].title}
-                </h3>
-                <p className="mt-1.5 font-body text-sm leading-[1.45] text-[#241612]">
-                  {activeSku.cards[1].caption}
-                </p>
-              </TapedCard>
+                <MaskingTapeStrip
+                  rotationDeg={8}
+                  className="absolute -top-3 right-4 z-20"
+                />
+                <div className="relative z-10">
+                  <span
+                    style={{
+                      backgroundColor: activeSku.accentColor,
+                      color: activeSku.badgeInk,
+                    }}
+                    className="inline-block rounded-full border-2 border-[#241612] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
+                  >
+                    {SPOTLIGHT_UI.cardVariantLabels[activeSku.cards[1].variant]}
+                  </span>
+                  <h3 className="mt-3 font-body text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#24101E]">
+                    {activeSku.cards[1].title}
+                  </h3>
+                  <p className="mt-1.5 font-body text-sm leading-[1.45] text-[#24101E]">
+                    {activeSku.cards[1].caption}
+                  </p>
+                </div>
+              </article>
             </div>
           </div>
 
@@ -257,24 +291,25 @@ export function SpotlightSection({
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="font-body text-xs font-extrabold uppercase tracking-widest text-[#3B122B]">
+                  <p className="font-body text-xs font-extrabold uppercase tracking-widest text-[#4A0F3D]">
                     {SPOTLIGHT_UI.datasheetHeading}
                   </p>
-                  <h3 className="mt-1 font-display uppercase text-2xl sm:text-3xl text-[#241612]">
+                  <h3 className="mt-1 font-display uppercase text-2xl sm:text-3xl text-[#24101E]">
                     {activeSku.name} — {activeSku.subtitle}
                   </h3>
                 </div>
                 <TactileButton
-                  href="#retailers"
                   variant="yellow"
                   size="md"
                   soundKind="tap"
+                  aria-haspopup="dialog"
+                  onClick={() => openDrawer("All")}
                 >
                   {SPOTLIGHT_UI.datasheetActionLabel}
                 </TactileButton>
               </div>
 
-              <p className="mt-4 font-body text-sm sm:text-base leading-[1.45] text-[#241612]">
+              <p className="mt-4 font-body text-sm sm:text-base leading-[1.45] text-[#24101E]">
                 {activeSku.description}
               </p>
 
@@ -284,10 +319,10 @@ export function SpotlightSection({
                     key={card.id}
                     className="rounded-xl border-2 border-[#241612] bg-[#F3E7C9]/65 p-4"
                   >
-                    <p className="font-body text-xs font-extrabold uppercase tracking-wider text-[#241612]">
+                    <p className="font-body text-xs font-extrabold uppercase tracking-wider text-[#24101E]">
                       {card.title}
                     </p>
-                    <p className="mt-1 font-body text-sm leading-[1.45] text-[#241612]">
+                    <p className="mt-1 font-body text-sm leading-[1.45] text-[#24101E]">
                       {card.caption}
                     </p>
                   </div>
@@ -318,10 +353,10 @@ export function SpotlightSection({
                   }}
                   className="rounded-2xl border-2 border-[#241612] p-4 shadow-[3px_4px_0_#241612]"
                 >
-                  <dt className="font-body text-xs font-extrabold uppercase tracking-wider text-[#3B122B]">
+                  <dt className="font-body text-xs font-extrabold uppercase tracking-wider text-[#4A0F3D]">
                     {SPOTLIGHT_UI.specLabels[key]}
                   </dt>
-                  <dd className="mt-1 font-body text-sm sm:text-base font-extrabold text-[#241612]">
+                  <dd className="mt-1 font-body text-sm sm:text-base font-extrabold text-[#24101E]">
                     {activeSku.specs[key]}
                   </dd>
                 </div>

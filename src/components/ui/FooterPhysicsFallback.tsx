@@ -1,12 +1,12 @@
 "use client";
 
-import { SKUS } from "@/config/brand";
+import { FOOTER_PHYSICS_SKUS, PALETTE } from "@/config/brand";
 import type { FooterPhysicsFallbackProps } from "@/types/components";
 import { useMotionPreferences } from "@/components/layout/MotionPreferencesProvider";
-import { SkuRollGraphic } from "./SkuRollGraphic";
+import { TapeRollGraphic } from "@/components/ui/TapeRollGraphic";
 
 export function FooterPhysicsFallback({
-  skus = SKUS,
+  skus = FOOTER_PHYSICS_SKUS,
   onSelectSku,
   className = "",
 }: FooterPhysicsFallbackProps) {
@@ -30,12 +30,21 @@ export function FooterPhysicsFallback({
               aria-label={`${sku.tabLabel} — ${sku.subtitle}`}
               className={`group relative flex flex-col items-center rounded-2xl p-2 transition-transform duration-150 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D131] cursor-pointer ${tilt}`}
             >
-              <SkuRollGraphic
+              <TapeRollGraphic
                 sku={sku}
                 size={96}
+                backdropTone={PALETTE.bgPlum}
                 className="w-16 h-16 sm:w-24 sm:h-24 transition-transform group-hover:scale-105"
               />
-              <span className="mt-2 rounded-full border-2 border-[#241612] bg-[#FFF7F0] px-2.5 py-0.5 text-[11px] font-extrabold text-[#241612] shadow-[2px_2px_0_#241612]">
+              <span
+                style={{
+                  backgroundColor: PALETTE.inkCream,
+                  borderColor: PALETTE.inkKraft,
+                  color: PALETTE.inkKraft,
+                  boxShadow: `2px 2px 0 ${PALETTE.inkKraft}`,
+                }}
+                className="mt-2 rounded-full border-2 px-2.5 py-0.5 text-[11px] font-extrabold"
+              >
                 {sku.tabLabel}
               </span>
             </button>

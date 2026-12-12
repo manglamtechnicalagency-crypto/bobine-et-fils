@@ -24,6 +24,8 @@ export function CurveDivider({
       <svg
         viewBox="0 0 1440 96"
         preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
         className={`block w-full h-12 sm:h-16 md:h-20 ${flip ? "-scale-x-100" : ""}`}
       >
         <path d={pathD} fill={bottomColor} />

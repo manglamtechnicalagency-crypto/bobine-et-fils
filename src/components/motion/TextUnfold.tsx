@@ -11,7 +11,7 @@ if (typeof window !== "undefined") {
 }
 
 export function TextUnfold({ children, delay = 0, className }: TextUnfoldProps) {
-  const { reducedMotion } = useMotionPreferences();
+  const { reducedMotion, preferencesHydrated } = useMotionPreferences();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
 
@@ -20,7 +20,13 @@ export function TextUnfold({ children, delay = 0, className }: TextUnfoldProps) 
     const content = contentRef.current;
     if (!container || !content) return;
 
-    if (reducedMotion) {
+    if (!preferencesHydrated || reducedMotion) {
+      gsap.killTweensOf(content);
+      gsap.set(content, { clearProps: "all" });
+      container.style.opacity = "1";
+      container.style.transform = "none";
+      content.style.opacity = "1";
+      content.style.transform = "none";
       return;
     }
 
@@ -65,28 +71,19 @@ export function TextUnfold({ children, delay = 0, className }: TextUnfoldProps) 
     return () => {
       ctx.revert();
     };
-  }, [reducedMotion, delay]);
-
-  if (reducedMotion) {
-    return (
-      <div
-        ref={containerRef}
-        className={className}
-        style={{ opacity: 1, transform: "none" }}
-      >
-        <div ref={contentRef} style={{ opacity: 1, transform: "none" }}>
-          {children}
-        </div>
-      </div>
-    );
-  }
+  }, [preferencesHydrated, reducedMotion, delay]);
 
   return (
     <div
       ref={containerRef}
       className={className ? `overflow-hidden ${className}` : "overflow-hidden"}
+      style={reducedMotion ? { opacity: 1, transform: "none" } : undefined}
     >
-      <div ref={contentRef} className="will-change-transform">
+      <div
+        ref={contentRef}
+        className={reducedMotion ? undefined : "will-change-transform"}
+        style={reducedMotion ? { opacity: 1, transform: "none" } : undefined}
+      >
         {children}
       </div>
     </div>

@@ -4,22 +4,104 @@
   position: relative;
 }
 
-.paper-grain::after {
-  content: "";
+.paper-grain::after,
+.paper-grain-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.055;
+  mix-blend-mode: multiply;
   z-index: 1;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
+.paper-grain::after {
+  content: "";
+}
+
+.tape-sticker-serrated-sides {
+  clip-path: polygon(
+    3% 0%,
+    97% 0%,
+    100% 10%,
+    96% 20%,
+    100% 30%,
+    96% 40%,
+    100% 50%,
+    96% 60%,
+    100% 70%,
+    96% 80%,
+    100% 90%,
+    97% 100%,
+    3% 100%,
+    0% 90%,
+    4% 80%,
+    0% 70%,
+    4% 60%,
+    0% 50%,
+    4% 40%,
+    0% 30%,
+    4% 20%,
+    0% 10%
+  );
+}
+
+.tape-sticker-serrated-bottom {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    98% 82%,
+    92% 100%,
+    84% 84%,
+    76% 100%,
+    68% 84%,
+    60% 100%,
+    50% 84%,
+    40% 100%,
+    32% 84%,
+    24% 100%,
+    16% 84%,
+    8% 100%,
+    2% 82%
+  );
+}
+
+.tape-sticker-serrated-vertical {
+  clip-path: polygon(
+    0% 3%,
+    10% 0%,
+    20% 4%,
+    30% 0%,
+    40% 4%,
+    50% 0%,
+    60% 4%,
+    70% 0%,
+    80% 4%,
+    90% 0%,
+    100% 3%,
+    100% 97%,
+    90% 100%,
+    80% 96%,
+    70% 100%,
+    60% 96%,
+    50% 100%,
+    40% 96%,
+    30% 100%,
+    20% 96%,
+    10% 100%,
+    0% 97%
+  );
+}
+
 .tape-tab-torn {
-  background-color: var(--tape-cream, #f3e7c9);
-  color: var(--ink-kraft, #241612);
-  border: 1px solid rgba(36, 22, 18, 0.2);
-  box-shadow: 2px 3px 0 rgba(36, 22, 18, 0.22);
+  background-color: #ffffff;
+  color: var(--bg-plum-deep, #4a0f3d);
+  filter: drop-shadow(0 1px 0 rgba(74, 15, 61, 0.2))
+    drop-shadow(0 -1px 0 rgba(74, 15, 61, 0.2))
+    drop-shadow(1px 0 0 rgba(74, 15, 61, 0.2))
+    drop-shadow(-1px 0 0 rgba(74, 15, 61, 0.2))
+    drop-shadow(2px 3px 0 rgba(74, 15, 61, 0.22));
   clip-path: polygon(
     2% 0%,
     98% 2%,
@@ -39,15 +121,21 @@
 }
 
 .tape-strip-translucent {
-  background-color: rgba(243, 231, 201, 0.84);
-  border: 1px solid rgba(36, 22, 18, 0.2);
-  box-shadow: 0 2px 6px rgba(36, 22, 18, 0.14);
+  background-color: var(--tape-translucent, rgba(255, 249, 208, 0.72));
+  background-image: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 249, 208, 0.12) 48%,
+    rgba(212, 163, 115, 0.12) 100%
+  );
+  border: 1px solid rgba(36, 16, 30, 0.16);
+  box-shadow: 0 2px 6px rgba(36, 16, 30, 0.14);
 }
 
 .tactile-shadow-ink {
-  box-shadow: 4px 5px 0 #241612;
+  box-shadow: 4px 5px 0 var(--ink-kraft, #24101e);
 }
 
 .tactile-shadow-sm {
-  box-shadow: 2px 3px 0 #241612;
+  box-shadow: 2px 3px 0 var(--ink-kraft, #24101e);
 }

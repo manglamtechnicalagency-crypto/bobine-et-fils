@@ -1,43 +1,53 @@
 import type {
   FooterColumn,
   NavLinkItem,
+  ReceiptLineItem,
   SkuId,
   SkuItem,
+  SkuKey,
   StockistItem,
+  TradeContactInfo,
   UseCaseItem,
 } from "@/types/brand";
 
 export const PALETTE = {
-  bgPink: "#F8C8DC",
-  bgPlum: "#3B122B",
-  bgOrange: "#F4602A",
-  bgKraft: "#C69C6D",
-  inkKraft: "#241612",
+  bgPink: "#F58EC9",
+  bgPlum: "#681856",
+  bgPlumDeep: "#4A0F3D",
+  bgOrange: "#F5731B",
+  bgKraft: "#D4A373",
+  inkKraft: "#24101E",
   inkCream: "#FFF7F0",
-  tapeCream: "#F3E7C9",
-  accentLime: "#B8E92D",
-  accentYellow: "#F7D131",
-  accentCyan: "#34C6F4",
-  accentCoral: "#F24C4C",
-  accentCobalt: "#2952E3",
+  stickyYellow: "#F6DF34",
+  displayYellow: "#E8ED28",
+  tapeTranslucent: "rgba(255, 249, 208, 0.72)",
+  tapeCream: "#FFF9D0",
+  accentLime: "#C9E928",
+  accentYellow: "#F6D32A",
+  accentCyan: "#48C2F4",
+  accentCobalt: "#5A82F2",
+  accentTangerine: "#F47829",
+  stickerTangerine: "#F58220",
+  accentCoral: "#F47829",
 } as const;
 
 export const PRELOADER_BANDS: readonly string[] = [
-  "#F4602A",
-  "#F7D131",
-  "#B8E92D",
-  "#34C6F4",
-  "#2952E3",
-  "#F8C8DC",
-  "#3B122B",
+  "#F58EC9",
+  "#F27B50",
+  "#F5731B",
+  "#F6B824",
+  "#C9E928",
+  "#48C2F4",
+  "#681856",
 ] as const;
 
 export const BRAND = {
   name: "BOBINE & FILS",
   tagline: "WE'RE HERE TO HOLD FAST",
+  heroLine1: "WE'RE HERE TO",
   heroLine1Prefix: "WE'RE",
-  heroBadgeText: "ALWAYS",
-  heroLine1Suffix: "HERE TO",
+  heroBadgeText: "HERE",
+  heroLine1Suffix: "TO",
   heroLine2: "HOLD FAST",
   valueProp:
     "Professional and creative adhesive tapes — engineered to craft, repair, and protect without letting go.",
@@ -59,8 +69,8 @@ export const BRAND = {
 
 export const DEFAULT_SKU_ID: SkuId = "ruban-peintre";
 
-export const SKUS: readonly SkuItem[] = [
-  {
+export const SKU_RECORD: Record<SkuKey, SkuItem> = {
+  parcel: {
     id: "adhesif-colis",
     name: "PARCEL TAPE",
     tabLabel: "Parcel Tape",
@@ -68,10 +78,11 @@ export const SKUS: readonly SkuItem[] = [
     category: "Packaging & Heavy Hold",
     accentColor: PALETTE.accentLime,
     coreColor: PALETTE.bgKraft,
+    coreSpec: "48MM • 66M",
     spotlightBg: "#1B5E3A",
     spotlightInk: PALETTE.inkCream,
     badgeInk: PALETTE.inkKraft,
-    rimText: "PARCEL TAPE • BOBINE & FILS •",
+    rimText: "PARCEL TAPE • ADHÉSIF COLIS • BOBINE & FILS •",
     specs: {
       width: "48 mm",
       length: "66 m",
@@ -98,7 +109,7 @@ export const SKUS: readonly SkuItem[] = [
       },
     ],
   },
-  {
+  painter: {
     id: "ruban-peintre",
     name: "PAINTER'S TAPE",
     tabLabel: "Painter's Tape",
@@ -106,8 +117,10 @@ export const SKUS: readonly SkuItem[] = [
     category: "Clean-Edge Masking & Craft",
     accentColor: PALETTE.accentYellow,
     coreColor: PALETTE.bgKraft,
+    coreSpec: "38MM • WASHI",
     spotlightBg: PALETTE.bgOrange,
     spotlightInk: PALETTE.inkKraft,
+    displayColor: PALETTE.displayYellow,
     badgeInk: PALETTE.inkKraft,
     rimText: "PAINTER'S TAPE • BOBINE & FILS •",
     specs: {
@@ -136,7 +149,7 @@ export const SKUS: readonly SkuItem[] = [
       },
     ],
   },
-  {
+  doubleSided: {
     id: "double-face",
     name: "DOUBLE-SIDED",
     tabLabel: "Double-Sided",
@@ -144,7 +157,8 @@ export const SKUS: readonly SkuItem[] = [
     category: "Invisible Mounting",
     accentColor: PALETTE.accentCyan,
     coreColor: PALETTE.bgKraft,
-    spotlightBg: PALETTE.accentCobalt,
+    coreSpec: "19MM • 25M",
+    spotlightBg: "#2146B5",
     spotlightInk: PALETTE.inkCream,
     badgeInk: PALETTE.inkKraft,
     rimText: "DOUBLE-SIDED • BOBINE & FILS •",
@@ -174,15 +188,16 @@ export const SKUS: readonly SkuItem[] = [
       },
     ],
   },
-  {
+  gaffer: {
     id: "ruban-toile",
     name: "CLOTH GAFFER",
     tabLabel: "Cloth Gaffer",
     subtitle: "THE HEAVYWEIGHT",
     category: "High-Tensile Repair",
-    accentColor: PALETTE.accentCoral,
+    accentColor: PALETTE.accentCobalt,
     coreColor: PALETTE.bgKraft,
-    spotlightBg: "#8C1D35",
+    coreSpec: "50MM • CLOTH",
+    spotlightBg: "#273A8C",
     spotlightInk: PALETTE.inkCream,
     badgeInk: PALETTE.inkKraft,
     rimText: "CLOTH GAFFER • BOBINE & FILS •",
@@ -212,29 +227,148 @@ export const SKUS: readonly SkuItem[] = [
       },
     ],
   },
+  desk: {
+    id: "ruban-bureau",
+    name: "DESK TAPE",
+    tabLabel: "Desk Tape",
+    subtitle: "THE EVERYDAY",
+    category: "Studio & Desk Essential",
+    accentColor: PALETTE.accentTangerine,
+    coreColor: PALETTE.bgKraft,
+    coreSpec: "19MM • 33M",
+    spotlightBg: PALETTE.bgPlum,
+    spotlightInk: PALETTE.inkCream,
+    displayColor: PALETTE.displayYellow,
+    badgeInk: PALETTE.inkKraft,
+    rimText: "DESK TAPE • BOBINE & FILS •",
+    specs: {
+      width: "19 mm",
+      length: "33 m",
+      adhesion: "Crisp instant tack (22 N/cm)",
+      finish: "Matte writable cellulose film",
+    },
+    description:
+      "Crystal-matte everyday film engineered for layout mockups, archival notes, and gift wrapping. Unwinds smoothly and disappears on paper without yellowing.",
+    ctaLabel: "DISCOVER",
+    cards: [
+      {
+        id: "bureau-card-1",
+        title: "MATTE & WRITABLE",
+        caption: "Vanishes on cotton bond and takes ink or pencil markings cleanly.",
+        tiltDeg: -3.5,
+        variant: "photo",
+      },
+      {
+        id: "bureau-card-2",
+        title: "CLEAN TEAR",
+        caption: "Pairs with weighted desktop dispensers for rapid studio prep.",
+        tiltDeg: 3.5,
+        variant: "tip",
+      },
+    ],
+  },
+};
+
+export const SKUS: readonly SkuItem[] = [
+  SKU_RECORD.parcel,
+  SKU_RECORD.painter,
+  SKU_RECORD.doubleSided,
+  SKU_RECORD.gaffer,
+  SKU_RECORD.desk,
 ] as const;
+
+export const FOOTER_PHYSICS_SKUS = [
+  SKU_RECORD.gaffer,
+  SKU_RECORD.doubleSided,
+  SKU_RECORD.desk,
+  SKU_RECORD.painter,
+] as const;
+
+export const STOCKISTS: readonly StockistItem[] = [
+  {
+    id: "paris-marais",
+    city: "Paris",
+    district: "Le Marais",
+    shopName: "Papeterie du Temple",
+    name: "Papeterie du Temple",
+    address: "42 rue de Bretagne, 75003 Paris",
+    hours: "Tue–Sat 10:00–19:00",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=42+rue+de+Bretagne+75003+Paris",
+    skusCarried: ["parcel", "painter", "doubleSided", "gaffer", "desk"],
+    specialty: "Full range & studio editions",
+  },
+  {
+    id: "lyon-croix-rousse",
+    city: "Lyon",
+    district: "Croix-Rousse",
+    shopName: "Quincaillerie des Canuts",
+    name: "Quincaillerie des Canuts",
+    address: "18 grande rue de la Croix-Rousse, 69004 Lyon",
+    hours: "Mon–Sat 09:00–18:30",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=18+grande+rue+de+la+Croix-Rousse+69004+Lyon",
+    skusCarried: ["parcel", "gaffer"],
+    specialty: "Cloth Gaffer, Parcel & pro tools",
+  },
+  {
+    id: "nantes-centre",
+    city: "Nantes",
+    district: "Center",
+    shopName: "Maison Beaux-Arts Loire",
+    name: "Maison Beaux-Arts Loire",
+    address: "9 rue Crébillon, 44000 Nantes",
+    hours: "Tue–Sat 10:00–18:30",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=9+rue+Crebillon+44000+Nantes",
+    skusCarried: ["painter", "doubleSided", "desk"],
+    specialty: "Painter's Tape, Double-Sided & Desk Tape",
+  },
+  {
+    id: "bordeaux-chartrons",
+    city: "Bordeaux",
+    district: "Chartrons",
+    shopName: "Comptoir des Chartrons",
+    name: "Comptoir des Chartrons",
+    address: "74 rue Notre-Dame, 33000 Bordeaux",
+    hours: "Tue–Sat 09:30–18:30",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=74+rue+Notre-Dame+33000+Bordeaux",
+    skusCarried: ["parcel", "painter", "doubleSided", "gaffer", "desk"],
+    specialty: "Discovery boxes & pro restocks",
+  },
+] as const;
+
+export const TRADE_CONTACT: TradeContactInfo = {
+  email: "hello@bobine-et-fils.com",
+  subject: "Wholesale & Stockist Inquiry — Bobine & Fils",
+  ctaLabel: "Stock Bobine & Fils (Trade Inquiries)",
+  heading: "Flagship Stockists (France) & Trade Orders",
+  description:
+    "Independent stationers, hardware shops, fine-art suppliers, and cultural venues: open a trade account or request wholesale carton pricing directly from our Lyon studio.",
+};
 
 export const NAV_LINKS: readonly NavLinkItem[] = [
   { label: "The Family", href: "#spotlight" },
-  { label: "The Studio", href: "#atelier" },
-  { label: "Field Notes", href: "#use-cases" },
+  { label: "The Studio", href: "#studio" },
+  { label: "Use Cases", href: "#use-cases" },
   { label: "Contact", href: "#retailers" },
 ] as const;
 
 export const MARQUEE = {
-  text: "...GOING SIDEWAYS, MAKE SURE IT HOLDS...",
+  text: "...WHEN EVERYTHING SLIPS, MAKE SURE IT HOLDS...",
   speedPxPerSec: 34,
 } as const;
 
 export const DESK_COLLAGE = {
-  id: "atelier",
+  id: "studio",
   eyebrow: "INSIDE THE BOBINE & FILS STUDIO",
   heading: "CRAFTED FOR HANDS THAT MAKE.",
   stickyNote: {
     title: "TO DO",
     items: [
       "Pack art prints for Lyon",
-      "Mask the studio baseboards",
+      "Mask the studio gallery walls",
       "Mount the storefront sign",
       "Patch the utility cart cover",
     ],
@@ -242,16 +376,16 @@ export const DESK_COLLAGE = {
   receipt: {
     header: "WORKSHOP NO. 04 — LYON",
     lines: [
-      { label: "PARCEL TAPE 48MM", qty: "x02" },
-      { label: "WASHI PAINTER'S TAPE", qty: "x04" },
-      { label: "WOVEN CLOTH TAPE", qty: "x01" },
-    ],
+      { label: SKU_RECORD.parcel.tabLabel, spec: "48 mm", qty: "x02" },
+      { label: SKU_RECORD.painter.tabLabel, spec: "38 mm", qty: "x04" },
+      { label: SKU_RECORD.gaffer.tabLabel, spec: "50 mm", qty: "x01" },
+    ] as readonly ReceiptLineItem[],
     footer: "100% CERTIFIED HOLD",
   },
   kraftBox: {
     label: "PRODUCTION NOTE",
     specStamp: "76 MM • KRAFT",
-    body: "At Bobine & Fils, every roll starts with one simple obsession: delivering an honest grip the exact moment things threaten to slip. Supple crepe papers, low-solvent adhesives, and recycled cardboard cores make up a dependable lineup for makers, set builders, and demanding tinkerers.",
+    body: "At Bobine & Fils, every roll starts with one simple obsession: delivering an honest grip the exact moment things threaten to slip. Supple crepe papers, low-solvent adhesives, and recycled cardboard cores make up a dependable lineup for makers, set builders, and demanding craftspeople.",
   },
   lemonCard: {
     badge: "BATCH NO. 18",
@@ -260,7 +394,7 @@ export const DESK_COLLAGE = {
   },
   giftBox: {
     title: "DISCOVERY BOX",
-    caption: "All 4 essentials together",
+    caption: "All 5 essentials together",
   },
 } as const;
 
@@ -277,7 +411,7 @@ export const USE_CASES = {
       number: "01",
       title: "TO CREATE",
       skuId: "ruban-peintre",
-      skuLabel: "Painter's Tape",
+      skuLabel: SKU_RECORD.painter.tabLabel,
       summary:
         "Stretch watercolor paper, lay out crisp geometric wall murals, or build exhibition graphics with clean edges and gentle removal.",
       cardTitle: "SURGICAL MASKING",
@@ -289,24 +423,36 @@ export const USE_CASES = {
       number: "02",
       title: "TO REPAIR",
       skuId: "ruban-toile",
-      skuLabel: "Cloth Gaffer",
+      skuLabel: SKU_RECORD.gaffer.tabLabel,
       summary:
         "Save a worn book spine, tape down floor cable runs, or reinforce a toolbox handle with woven cloth that won't snap lengthwise.",
       cardTitle: "EXPRESS RESCUE",
       cardCaption: "Tears clean by hand; resists water and heavy abrasion.",
-      accentColor: PALETTE.accentCoral,
+      accentColor: PALETTE.accentCobalt,
     },
     {
       id: "proteger",
       number: "03",
       title: "TO PROTECT",
       skuId: "adhesif-colis",
-      skuLabel: "Parcel Tape",
+      skuLabel: SKU_RECORD.parcel.tabLabel,
       summary:
         "Lock down shipping cartons, shield vulnerable corners, and seal moisture out of long-term storage boxes in basements or stockrooms.",
       cardTitle: "HIGH-GRIP SEALING",
       cardCaption: "Instant tack on recycled kraft even in cool weather.",
       accentColor: PALETTE.accentLime,
+    },
+    {
+      id: "monter",
+      number: "04",
+      title: "TO MOUNT",
+      skuId: "double-face",
+      skuLabel: SKU_RECORD.doubleSided.tabLabel,
+      summary:
+        "Fix storefront signage, lightweight acrylic frames, and gallery labels cleanly without drilling or visible brackets.",
+      cardTitle: "INVISIBLE MOUNTING",
+      cardCaption: "Zero-bulk dual-tack film for wood, tile, and smooth metal.",
+      accentColor: PALETTE.accentCyan,
     },
   ] as readonly UseCaseItem[],
 } as const;
@@ -334,44 +480,15 @@ export const SPOTLIGHT_UI = {
 
 export const CLOSING_BANNER = {
   id: "retailers",
-  eyebrow: "WORKSHOP & HARDWARE NETWORK",
+  eyebrow: "FLAGSHIP STOCKISTS (FRANCE) & TRADE ORDERS",
   headline: "MAKE SURE IT STICKS!",
-  copy: "Find our four signature rolls at independent stationers, fine-art suppliers, and neighborhood hardware shops across the country.",
+  copy: "Explore our Flagship Stockists (France) & Trade Orders network — independent stationers, fine-art suppliers, and neighborhood hardware shops carrying our five signature rolls.",
   ctaLabel: "Where to buy",
   ctaCloseLabel: "Hide stockists",
   visualBadge: "CRAFTED WITH CARE",
-  visualTitle: "4 ROLLS, ZERO COMPROMISE",
+  visualTitle: "5 ROLLS, ZERO COMPROMISE",
   visualCaption: "76 mm recycled cardboard core • High-tenacity adhesive • Workshop ready",
-  stockists: [
-    {
-      id: "paris-marais",
-      name: "Papeterie du Temple",
-      city: "Paris 3rd",
-      address: "42 rue de Bretagne, 75003 Paris",
-      specialty: "Full range & studio editions",
-    },
-    {
-      id: "lyon-croix-rousse",
-      name: "Quincaillerie des Canuts",
-      city: "Lyon 4th",
-      address: "18 grande rue de la Croix-Rousse, 69004 Lyon",
-      specialty: "Cloth Gaffer, Parcel & pro tools",
-    },
-    {
-      id: "nantes-centre",
-      name: "Maison Beaux-Arts Loire",
-      city: "Nantes",
-      address: "9 rue Crébillon, 44000 Nantes",
-      specialty: "Washi Painter's & Double-Sided",
-    },
-    {
-      id: "bordeaux-chartrons",
-      name: "Comptoir des Chartrons",
-      city: "Bordeaux",
-      address: "74 rue Notre-Dame, 33000 Bordeaux",
-      specialty: "Discovery boxes & pro restocks",
-    },
-  ] as readonly StockistItem[],
+  stockists: STOCKISTS,
 } as const;
 
 export const FOOTER = {
@@ -381,49 +498,53 @@ export const FOOTER = {
   tagline: "Character-driven adhesive makers since 1984.",
   physicsHint: "Grab and toss the rolls below",
   physicsStageAriaLabel:
-    "Interactive playground of the four Bobine & Fils rolls — click or drag a roll",
+    "Interactive playground of the Bobine & Fils rolls — click or drag a roll",
   columns: [
     {
       title: "Range",
       links: [
-        { label: "Parcel Tape", skuId: "adhesif-colis" },
-        { label: "Painter's Tape", skuId: "ruban-peintre" },
-        { label: "Double-Sided", skuId: "double-face" },
-        { label: "Cloth Gaffer", skuId: "ruban-toile" },
+        { label: SKU_RECORD.parcel.tabLabel, skuId: SKU_RECORD.parcel.id },
+        { label: SKU_RECORD.painter.tabLabel, skuId: SKU_RECORD.painter.id },
+        { label: SKU_RECORD.doubleSided.tabLabel, skuId: SKU_RECORD.doubleSided.id },
+        { label: SKU_RECORD.gaffer.tabLabel, skuId: SKU_RECORD.gaffer.id },
+        { label: SKU_RECORD.desk.tabLabel, skuId: SKU_RECORD.desk.id },
       ],
     },
     {
       title: "Stockists",
       links: [
-        { label: "Paris — Le Marais", href: "#retailers" },
-        { label: "Lyon — Croix-Rousse", href: "#retailers" },
-        { label: "Nantes — Center", href: "#retailers" },
-        { label: "Bordeaux — Chartrons", href: "#retailers" },
+        { label: "Paris — Le Marais", stockistCity: "Paris" },
+        { label: "Lyon — Croix-Rousse", stockistCity: "Lyon" },
+        { label: "Nantes — Center", stockistCity: "Nantes" },
+        { label: "Bordeaux — Chartrons", stockistCity: "Bordeaux" },
       ],
     },
     {
       title: "The House",
       links: [
-        { label: "Our studio", href: "#atelier" },
-        { label: "Use cases", href: "#use-cases" },
-        { label: "Craftsmanship", href: "#spotlight" },
-        { label: "Paper commitments", href: "#atelier" },
+        { label: "The Studio", href: "#studio" },
+        { label: "Product Lineup", href: "#spotlight" },
+        { label: "Use Cases", href: "#use-cases" },
+        { label: "Where to Buy", action: "stockists" },
       ],
     },
     {
       title: "Contact & Social",
       links: [
         { label: "hello@bobine-et-fils.com", href: "mailto:hello@bobine-et-fils.com" },
-        { label: "Retailers & Trade", href: "#retailers" },
-        { label: "Instagram @bobineetfils", href: "#footer" },
-        { label: "Studio Journal", href: "#use-cases" },
+        { label: "Retailers & Trade", action: "trade" },
+        {
+          label: "Instagram @bobineetfils",
+          href: "https://instagram.com/bobineetfils",
+          external: true,
+        },
       ],
     },
   ] as readonly FooterColumn[],
   copyright: "© 2026 Bobine & Fils — All rights reserved.",
   legalLinks: [
-    { label: "Legal notice", href: "#footer" },
-    { label: "Accessibility", href: "#footer" },
+    { label: "Legal notice", href: "/legal" },
+    { label: "Accessibility", href: "/accessibility" },
   ],
 } as const;
 

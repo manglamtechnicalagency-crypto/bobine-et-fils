@@ -2,18 +2,23 @@
 @import "../styles/tactile.css";
 
 :root {
-  --bg-pink: #f8c8dc;
-  --bg-plum: #3b122b;
-  --bg-orange: #f4602a;
-  --bg-kraft: #c69c6d;
-  --ink-kraft: #241612;
+  --bg-pink: #f58ec9;
+  --bg-plum: #681856;
+  --bg-plum-deep: #4a0f3d;
+  --bg-orange: #f5731b;
+  --bg-kraft: #d4a373;
+  --ink-kraft: #24101e;
+  --sticky-yellow: #f6df34;
+  --display-yellow: #e8ed28;
+  --tape-translucent: rgba(255, 249, 208, 0.72);
   --ink-cream: #fff7f0;
-  --tape-cream: #f3e7c9;
-  --accent-lime: #b8e92d;
-  --accent-yellow: #f7d131;
-  --accent-cyan: #34c6f4;
-  --accent-coral: #f24c4c;
-  --accent-cobalt: #2952e3;
+  --tape-cream: #fff9d0;
+  --accent-lime: #c9e928;
+  --accent-yellow: #f6d32a;
+  --accent-cyan: #48c2f4;
+  --accent-cobalt: #5a82f2;
+  --accent-tangerine: #f47829;
+  --sticker-tangerine: #f58220;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -41,6 +46,12 @@ h2,
 .font-body {
   font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
   line-height: 1.45;
+}
+
+.type-extruded {
+  text-shadow:
+    0 4px 0 rgba(52, 8, 42, 0.38),
+    0 8px 0 rgba(52, 8, 42, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {

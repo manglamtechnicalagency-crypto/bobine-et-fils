@@ -3,6 +3,8 @@ import { Anton, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionPreferencesProvider } from "@/components/layout/MotionPreferencesProvider";
 import { MotionToggle } from "@/components/layout/MotionToggle";
 import { Navbar } from "@/components/layout/Navbar";
+import { StockistDrawerProvider } from "@/components/layout/StockistDrawerProvider";
+import { StockistDrawer } from "@/components/ui/StockistDrawer";
 import { BRAND } from "@/config/brand";
 import "./globals.css";
 
@@ -21,7 +23,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} — ${BRAND.tagline}`,
+  title: BRAND.tagline,
   description: BRAND.valueProp,
 };
 
@@ -36,10 +38,14 @@ export default function RootLayout({
       className={`${anton.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen antialiased selection:bg-[#F7D131] selection:text-[#241612]">
+        <div id="top" />
         <MotionPreferencesProvider>
-          <Navbar />
-          {children}
-          <MotionToggle />
+          <StockistDrawerProvider>
+            <Navbar />
+            {children}
+            <MotionToggle />
+            <StockistDrawer />
+          </StockistDrawerProvider>
         </MotionPreferencesProvider>
       </body>
     </html>
