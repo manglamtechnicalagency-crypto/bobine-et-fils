@@ -19,7 +19,10 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
   const completedRef = useRef(false);
   const startedRef = useRef(false);
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     if (!preferencesHydrated || completedRef.current) return;
@@ -137,7 +140,7 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
               zIndex: index + 1,
               transform: `translateY(${archOffset}px)`,
             }}
-            className="absolute inset-x-0 -top-[12vh] h-[124vh] will-change-transform"
+            className="absolute inset-x-0 -top-[12vh] h-[124vh]"
           >
             <svg
               viewBox="0 0 1440 1000"

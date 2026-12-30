@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -414,6 +415,16 @@ function TapeRollMesh({
   );
 }
 
+const emptySubscribe = () => () => {};
+let cachedWebGLSupport: boolean | null = null;
+
+function getWebGLSupportSnapshot(): boolean {
+  if (cachedWebGLSupport === null) {
+    cachedWebGLSupport = detectWebGLSupport();
+  }
+  return cachedWebGLSupport;
+}
+
 export function HeroTapeScene({
   scrollTargetRef,
   activeSku,
@@ -427,11 +438,11 @@ export function HeroTapeScene({
   const progressRef = useRef(0);
 
   const [isVisible, setIsVisible] = useState(true);
-  const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    setWebglSupported(detectWebGLSupport());
-  }, []);
+  const webglSupported = useSyncExternalStore(
+    emptySubscribe,
+    getWebGLSupportSnapshot,
+    () => false
+  );
 
   useEffect(() => {
     const wrapper = wrapperRef.current;

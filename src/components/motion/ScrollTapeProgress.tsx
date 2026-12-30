@@ -70,7 +70,7 @@ export function ScrollTapeProgress() {
           transformOrigin: "left center",
           transform: "scaleX(0)",
         }}
-        className="h-full w-full will-change-transform"
+        className="h-full w-full"
       />
     </div>
   );

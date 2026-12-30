@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import type { TactileSoundKind } from "@/types/brand";
@@ -111,44 +112,84 @@ function synthesizeTactileSound(ctx: AudioContext, kind: TactileSoundKind): void
   osc.stop(now + 0.032);
 }
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const emptySubscribe = () => () => {};
+
+function subscribeOsReducedMotion(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", onStoreChange);
+  return () => {
+    mediaQuery.removeEventListener("change", onStoreChange);
+  };
+}
+
+function getOsReducedMotionSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+const userReducedMotionListeners = new Set<() => void>();
+
+function emitUserReducedMotionChange(): void {
+  for (const listener of userReducedMotionListeners) {
+    listener();
+  }
+}
+
+function subscribeUserReducedMotion(onStoreChange: () => void): () => void {
+  userReducedMotionListeners.add(onStoreChange);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === REDUCED_MOTION_STORAGE_KEY) {
+      onStoreChange();
+    }
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", handleStorage);
+  }
+  return () => {
+    userReducedMotionListeners.delete(onStoreChange);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", handleStorage);
+    }
+  };
+}
+
+function getUserReducedMotionSnapshot(): boolean | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const stored = window.localStorage.getItem(REDUCED_MOTION_STORAGE_KEY);
+    if (stored === "true") return true;
+    if (stored === "false") return false;
+  } catch {
+    // Ignore storage access errors in restricted browsing modes
+  }
+  return null;
+}
+
 export function MotionPreferencesProvider({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [osReducedMotion, setOsReducedMotion] = useState(false);
-  const [userReducedMotion, setUserReducedMotion] = useState<boolean | null>(null);
-  const [preferencesHydrated, setPreferencesHydrated] = useState(false);
+  const osReducedMotion = useSyncExternalStore(
+    subscribeOsReducedMotion,
+    getOsReducedMotionSnapshot,
+    () => false
+  );
+  const userReducedMotion = useSyncExternalStore(
+    subscribeUserReducedMotion,
+    getUserReducedMotionSnapshot,
+    () => null
+  );
+  const preferencesHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [soundEnabled, setSoundEnabled] = useState(false);
 
   const audioContextRef = useRef<AudioContext | null>(null);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setOsReducedMotion(mediaQuery.matches);
-
-    try {
-      const stored = window.localStorage.getItem(REDUCED_MOTION_STORAGE_KEY);
-      if (stored === "true") {
-        setUserReducedMotion(true);
-      } else if (stored === "false") {
-        setUserReducedMotion(false);
-      }
-    } catch {
-      // Ignore storage access errors in restricted browsing modes
-    }
-
-    setPreferencesHydrated(true);
-
-    const handleMediaChange = (event: MediaQueryListEvent) => {
-      setOsReducedMotion(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleMediaChange);
-    return () => {
-      mediaQuery.removeEventListener("change", handleMediaChange);
-    };
-  }, []);
 
   const reducedMotion = userReducedMotion ?? osReducedMotion;
 
@@ -200,16 +241,13 @@ export function MotionPreferencesProvider({
   );
 
   const toggleReducedMotion = useCallback(() => {
-    setUserReducedMotion((prev) => {
-      const current = prev ?? osReducedMotion;
-      const next = !current;
-      try {
-        window.localStorage.setItem(REDUCED_MOTION_STORAGE_KEY, String(next));
-      } catch {
-        // Ignore storage write errors
-      }
-      return next;
-    });
+    const next = !(userReducedMotion ?? osReducedMotion);
+    try {
+      window.localStorage.setItem(REDUCED_MOTION_STORAGE_KEY, String(next));
+    } catch {
+      // Ignore storage write errors
+    }
+    emitUserReducedMotionChange();
     if (soundEnabled) {
       const ctx = ensureAudioContext();
       if (ctx) {
@@ -220,24 +258,22 @@ export function MotionPreferencesProvider({
         }
       }
     }
-  }, [ensureAudioContext, osReducedMotion, soundEnabled]);
+  }, [ensureAudioContext, osReducedMotion, soundEnabled, userReducedMotion]);
 
   const toggleSound = useCallback(() => {
-    setSoundEnabled((prev) => {
-      const next = !prev;
-      if (next) {
-        const ctx = ensureAudioContext();
-        if (ctx) {
-          try {
-            synthesizeTactileSound(ctx, "tap");
-          } catch {
-            // Ignore
-          }
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    if (next) {
+      const ctx = ensureAudioContext();
+      if (ctx) {
+        try {
+          synthesizeTactileSound(ctx, "tap");
+        } catch {
+          // Ignore
         }
       }
-      return next;
-    });
-  }, [ensureAudioContext]);
+    }
+  }, [ensureAudioContext, soundEnabled]);
 
   const value = useMemo<MotionPreferencesContextValue>(
     () => ({
